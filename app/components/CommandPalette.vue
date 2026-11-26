@@ -117,9 +117,11 @@ const assistant = useAssistantPanel()
 const { isDark, toggleTheme } = useThemeClasses()
 const idPrefix = useId()
 
-const goTo = (to: string) => () => {
-	void navigateTo(to)
-}
+const goTo =
+	(to: string): Command['run'] =>
+	() => {
+		void navigateTo(to)
+	}
 
 const commands: Command[] = [
 	{

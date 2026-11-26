@@ -1,6 +1,5 @@
 <template>
 	<Motion
-		:as="as"
 		:initial="{ scale: 1.1, opacity: 0, filter: 'blur(20px)' }"
 		:animate="{ scale: 1, opacity: 1, filter: 'blur(0px)' }"
 		:transition="transition"
@@ -12,9 +11,8 @@
 <script setup lang="ts">
 // The home page's blur-in entrance, shared by every home section.
 // With prefers-reduced-motion it shows the content at once instead of animating.
-const props = withDefaults(defineProps<{ delay?: number; as?: string }>(), {
-	delay: 0,
-	as: 'div'
+const props = withDefaults(defineProps<{ delay?: number }>(), {
+	delay: 0
 })
 
 const prefersReducedMotion =
