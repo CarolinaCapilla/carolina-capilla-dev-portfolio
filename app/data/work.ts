@@ -1,3 +1,5 @@
+import { crmCaseStudy } from '@/data/case-studies'
+
 export type ProjectTag = { name: string; icon?: string }
 
 export type Project = {
@@ -6,12 +8,31 @@ export type Project = {
 	description: string
 	image: string
 	tags?: ProjectTag[]
+	// Internal page on this site, such as a case study
+	to?: string
 	link?: string
 	source?: string
 	isPortfolio?: boolean
 }
 
+const crmTagIcons: Record<string, string> = {
+	Laravel: 'simple-icons:laravel',
+	PHP: 'simple-icons:php',
+	'OAuth 2.0': 'mdi:shield-key-outline',
+	'HubSpot API': 'simple-icons:hubspot',
+	'Salesforce API': 'simple-icons:salesforce',
+	Webhooks: 'mdi:webhook'
+}
+
 export const projects: Project[] = [
+	{
+		id: 5,
+		title: crmCaseStudy.title,
+		description: crmCaseStudy.summary,
+		image: '/crm-case-study.svg',
+		tags: crmCaseStudy.tags.map((name) => ({ name, icon: crmTagIcons[name] })),
+		to: crmCaseStudy.to
+	},
 	{
 		id: 1,
 		title: 'Portfolio Website',
