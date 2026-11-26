@@ -15,7 +15,7 @@
 		>
 			<template v-if="project.isPortfolio">
 				<div class="flex flex-col items-center gap-2 text-white">
-					<span class="text-lg font-semibold">You're already here ✨</span>
+					<span class="text-lg font-semibold">You're already here</span>
 					<template v-if="project.source">
 						<a
 							:href="project.source"

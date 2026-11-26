@@ -14,13 +14,16 @@
 				>
 					<DialogTitle class="text-lg font-semibold" :class="textClass">Contact</DialogTitle>
 					<DialogDescription class="mt-2 text-sm text-neutral-600 dark:text-neutral-400"
-						>Send a quick message — opens your email client on submit.</DialogDescription
+						>Send a quick message. Pressing Send opens your email client.</DialogDescription
 					>
 
 					<form class="mt-4 space-y-4" @submit.prevent="onSubmit">
 						<div>
-							<label class="block text-sm font-medium" :class="textClass">Your name</label>
+							<label :for="nameId" class="block text-sm font-medium" :class="textClass"
+								>Your name</label
+							>
 							<input
+								:id="nameId"
 								v-model="name"
 								class="mt-1 block w-full rounded px-3 py-2 border"
 								:class="
@@ -32,8 +35,11 @@
 						</div>
 
 						<div>
-							<label class="block text-sm font-medium" :class="textClass">Your email</label>
+							<label :for="emailId" class="block text-sm font-medium" :class="textClass"
+								>Your email</label
+							>
 							<input
+								:id="emailId"
 								v-model="fromEmail"
 								type="email"
 								class="mt-1 block w-full rounded px-3 py-2 border"
@@ -46,8 +52,11 @@
 						</div>
 
 						<div>
-							<label class="block text-sm font-medium" :class="textClass">Message</label>
+							<label :for="messageId" class="block text-sm font-medium" :class="textClass"
+								>Message</label
+							>
 							<textarea
+								:id="messageId"
 								v-model="message"
 								rows="4"
 								class="mt-1 block w-full rounded px-3 py-2 border"
@@ -88,7 +97,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { computed, nextTick, ref, useId, watch } from 'vue'
 import {
 	Dialog,
 	DialogPanel,
@@ -108,9 +117,35 @@ const emit = defineEmits(['update:open'])
 
 const open = ref(Boolean(props.open))
 
+const nameId = useId()
+const emailId = useId()
+const messageId = useId()
+
+// The element that opened the dialog, so focus can go back to it on close.
+let returnFocusTo: HTMLElement | null = null
+
+// Headless UI keeps the rest of the page inert until the dialog unmounts, so its own
+// focus restore misses. Return focus to the opener ourselves, retrying for a few frames.
+function restoreFocus(framesLeft = 10) {
+	const target = returnFocusTo
+	if (!target || !target.isConnected) return
+	target.focus()
+	if (document.activeElement !== target && framesLeft > 0) {
+		requestAnimationFrame(() => restoreFocus(framesLeft - 1))
+	}
+}
+
 watch(
 	() => props.open,
 	(v) => {
+		if (import.meta.client) {
+			if (v) {
+				returnFocusTo =
+					document.activeElement instanceof HTMLElement ? document.activeElement : null
+			} else {
+				nextTick(() => restoreFocus())
+			}
+		}
 		open.value = v
 	}
 )

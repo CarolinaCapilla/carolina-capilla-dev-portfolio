@@ -17,8 +17,9 @@
 						to="/"
 						class="inline-flex h-9 w-9 items-center justify-center rounded-full"
 						:class="[linkBase, navItems[0] && isActive(navItems[0]) ? activeClasses : '']"
+						aria-label="Home"
 					>
-						<Icon name="ph:house" size="18" />
+						<Icon name="ph:house" size="18" aria-hidden="true" />
 					</NuxtLink>
 					<div class="mx-0 h-6 w-px" :class="dividerClass" />
 				</template>

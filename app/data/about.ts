@@ -57,13 +57,19 @@ export const person: Person = {
 	firstName: 'Carolina',
 	lastName: 'Capilla',
 	name: 'Carolina Capilla',
-	role: 'Full Stack Developer & Agentic AI Developer',
+	role: 'Software Engineer, backend and AI integrations',
 	avatar: '/avatar.jpeg',
 	email: 'carolina.capilla@gmail.com',
 	location: 'Europe/Madrid',
 	locationIcon: 'pepicons-pop:earth-europe',
 	languages: ['English / Bilingual', 'Spanish / Native']
 }
+
+// Used by the About page, the home page, the command palette and the terminal view.
+export const cvDownloads = [
+	{ id: 'fullstack', label: 'CV: Full-Stack', href: '/Carolina-Capilla-Resume-AI-FullStack.pdf' },
+	{ id: 'backend', label: 'CV: Backend', href: '/Carolina-Capilla-Resume-AI-Backend.pdf' }
+]
 
 export const social: SocialLink[] = [
 	{
@@ -90,15 +96,40 @@ export const aboutContent = {
 		display: true,
 		title: 'Introduction',
 		description: [
-			'Highly skilled Full-Stack Developer with 4+ years of experience in designing, developing, and deploying scalable web applications. Expertise in Laravel, Vue.js (including Nuxt and Pinia), RESTful API development, and MySQL database optimization. Proven ability to collaborate effectively within agile development environments to deliver client-focused solutions.',
-			'Passionate about leveraging AI and large language models (LLMs) to build innovative applications.',
-			'Open to full-time roles—remote, hybrid, or on-site in Madrid.'
+			'Software engineer (backend and AI integrations) with 5+ years shipping production Laravel and Vue systems. At ICEF I worked actively on the Model Context Protocol (MCP) integration, the knowledge graph behind the AI assistant and the AI content features of an AI-enabled learning platform, built its CRM integration service (HubSpot and Salesforce) from scratch and maintained its GitHub Actions delivery pipeline.',
+			'I design and run agentic engineering workflows with Claude Code, MCP servers and an Obsidian knowledge base every day, and I am building retrieval-augmented generation (RAG) and LLM evaluation projects.',
+			'Open to full-time roles: remote, hybrid or on-site in Madrid.'
 		]
 	},
 	work: {
 		display: true,
 		title: 'Work Experience',
 		experiences: [
+			{
+				company: 'ICEF (Train Your Agents platform)',
+				timeframe: '12/2025 - 12/2026',
+				role: 'Full-Stack Developer, AI and Agentic Systems',
+				achievements: [
+					'Built from scratch, on my own, an integration service that automatically syncs customer training data with their CRM systems (HubSpot and Salesforce). It includes secure customer sign-in, field mapping, a preview before the first sync, automatic handling of rate limits, failure alerts and 200+ automated tests. Delivered in two weeks and verified against live accounts.',
+					'Worked actively on the Model Context Protocol (MCP) integration that lets customers connect their own AI assistants (ChatGPT, Claude) to the platform with consent and limited access. Delivered AI assistants that create draft trainings, safeguards that stop them overwriting work a person edited, and warnings before AI-built content is published.',
+					"Worked actively on a per-company knowledge graph that gives the platform's AI assistant accurate context about each customer, so answers are grounded in real records. Reviewed it end to end, tested it on a weekly schedule and checked the wording of its replies. Designed an extension of it into a suggestions page that uses the graph and platform analytics to recommend which trainings and content (documents, quick links) educators should create to engage their agents.",
+					'Worked on AI content features: keeping AI-generated content tied to its sources, human review of AI output before use, creating training material from uploaded files, and a file library that works with or without AI writing.',
+					'Improved the delivery pipeline on GitHub Actions: automated linting, static analysis and tests, a gate that checks changed code is covered by reviewed tests, staging checks that stop at the first failure and weekly regression runs. Wrote the deployment runbook with rollback steps and added Slack alerts for critical failures.',
+					'Designed an AI-assisted development workflow in which 7 specialised AI agents plan, review, build and test each ticket, with human approval at key steps. Supported by an Obsidian knowledge base, persistent project memory and AI access to Jira and browser testing tools.'
+				],
+				images: [],
+				tags: [
+					{ name: 'MCP', icon: 'mdi:connection' },
+					{ name: 'Claude Code', icon: 'simple-icons:anthropic' },
+					{ name: 'OpenAI', icon: 'simple-icons:openai' },
+					{ name: 'Laravel', icon: 'simple-icons:laravel' },
+					{ name: 'Vue', icon: 'simple-icons:vuedotjs' },
+					{ name: 'HubSpot', icon: 'simple-icons:hubspot' },
+					{ name: 'Salesforce', icon: 'simple-icons:salesforce' },
+					{ name: 'GitHub Actions', icon: 'simple-icons:githubactions' },
+					{ name: 'MySQL', icon: 'simple-icons:mysql' }
+				]
+			},
 			{
 				company: 'Lenox Park Solutions, Inc.',
 				timeframe: '2021 - 2025',
@@ -121,24 +152,6 @@ export const aboutContent = {
 					{ name: 'Vuetify', icon: 'simple-icons:vuetify' },
 					{ name: 'Pinia', icon: 'simple-icons:pinia' },
 					{ name: 'MySQL', icon: 'simple-icons:mysql' }
-				]
-			},
-			{
-				company: 'Le Wagon',
-				timeframe: '2020 - 2022',
-				role: 'Teaching Assistant',
-				achievements: [
-					'Assisted instructors in delivering full-stack web development curriculum (Ruby on Rails, JavaScript), providing support, conducting code reviews, and facilitating group exercises to foster a collaborative learning environment.',
-					'Provided constructive feedback to students, improving their understanding of software development best practices.'
-				],
-				images: [],
-				tags: [
-					{ name: 'Ruby', icon: 'simple-icons:ruby' },
-					{ name: 'Ruby on Rails', icon: 'simple-icons:rubyonrails' },
-					{ name: 'Javascript', icon: 'simple-icons:javascript' },
-					{ name: 'CSS', icon: 'simple-icons:css3' },
-					{ name: 'SCSS', icon: 'simple-icons:sass' },
-					{ name: 'HTML', icon: 'simple-icons:html5' }
 				]
 			}
 		] as Experience[]
@@ -165,7 +178,7 @@ export const aboutContent = {
 			{
 				title: 'Laravel/PHP',
 				description:
-					'4+ years building production apps/APIs with Laravel (PHP): RESTful services, authentication, queues, mail, testing, and DB design.',
+					'5+ years building production apps and APIs with Laravel (PHP): REST and partner APIs, OAuth, queues, webhooks, CRM integrations (HubSpot, Salesforce), authorisation, testing and database design.',
 				tags: [
 					{ name: 'Laravel', icon: 'simple-icons:laravel' },
 					{ name: 'PHP', icon: 'simple-icons:php' }
@@ -182,9 +195,9 @@ export const aboutContent = {
 				]
 			},
 			{
-				title: 'Python & Agentic AI',
+				title: 'AI Engineering, MCP & Agentic AI',
 				description:
-					'Agentic AI in Python: multi-agent systems, tool use, planning, orchestration with OpenAI Agents SDK, CrewAI, LangGraph. Building personal agents and prototypes.',
+					'Model Context Protocol (MCP) servers and clients, multi-agent workflows with Claude Code (custom skills, subagents, hooks), grounded generation, and Python agents with the OpenAI Agents SDK, CrewAI and LangGraph. Building RAG and LLM evaluation projects.',
 				tags: [
 					{ name: 'Python', icon: 'simple-icons:python' },
 					{ name: 'OpenAI', icon: 'simple-icons:openai' },
@@ -193,10 +206,13 @@ export const aboutContent = {
 				]
 			},
 			{
-				title: 'Docker',
+				title: 'DevOps: GitHub Actions & Docker',
 				description:
-					'Beginner-level Docker: containerize apps with simple Dockerfiles and run them using Docker; basic compose, volumes, and networking.',
-				tags: [{ name: 'Docker', icon: 'simple-icons:docker' }]
+					'CI/CD pipelines on GitHub Actions (lint, static analysis, tests, coverage gates, staging checks), deployment runbooks and rollback, Slack alerting, and Docker for local services.',
+				tags: [
+					{ name: 'GitHub Actions', icon: 'simple-icons:githubactions' },
+					{ name: 'Docker', icon: 'simple-icons:docker' }
+				]
 			}
 		] as Skill[]
 	}
