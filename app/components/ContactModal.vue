@@ -31,7 +31,7 @@
 										? 'bg-neutral-800 border-neutral-700 text-white'
 										: 'bg-white border-neutral-300 text-black'
 								"
-							>
+							/>
 						</div>
 
 						<div>
@@ -48,7 +48,7 @@
 										? 'bg-neutral-800 border-neutral-700 text-white'
 										: 'bg-white border-neutral-300 text-black'
 								"
-							>
+							/>
 						</div>
 
 						<div>

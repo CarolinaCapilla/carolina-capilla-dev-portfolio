@@ -173,17 +173,19 @@ const commands: Command[] = [
 			assistant.open()
 		}
 	},
-	...cvDownloads.map((cv): Command => ({
-		id: `download-${cv.id}`,
-		group: 'Actions',
-		title: `Download ${cv.label}`,
-		hint: 'PDF',
-		keywords: ['cv', 'resume', 'pdf', cv.id],
-		run: () => {
-			downloadFile(cv.href)
-			return `Downloading ${cv.label}`
-		}
-	})),
+	...cvDownloads.map(
+		(cv): Command => ({
+			id: `download-${cv.id}`,
+			group: 'Actions',
+			title: `Download ${cv.label}`,
+			hint: 'PDF',
+			keywords: ['cv', 'resume', 'pdf', cv.id],
+			run: () => {
+				downloadFile(cv.href)
+				return `Downloading ${cv.label}`
+			}
+		})
+	),
 	{
 		id: 'copy-email',
 		group: 'Actions',
@@ -206,16 +208,18 @@ const commands: Command[] = [
 	},
 	...social
 		.filter((link) => link.name === 'GitHub' || link.name === 'LinkedIn')
-		.map((link): Command => ({
-			id: `open-${link.name.toLowerCase()}`,
-			group: 'Links',
-			title: `Open ${link.name}`,
-			hint: 'New tab',
-			keywords: ['profile', 'social', 'external'],
-			run: () => {
-				window.open(link.link, '_blank', 'noopener,noreferrer')
-			}
-		}))
+		.map(
+			(link): Command => ({
+				id: `open-${link.name.toLowerCase()}`,
+				group: 'Links',
+				title: `Open ${link.name}`,
+				hint: 'New tab',
+				keywords: ['profile', 'social', 'external'],
+				run: () => {
+					window.open(link.link, '_blank', 'noopener,noreferrer')
+				}
+			})
+		)
 ]
 
 const groups = commandGroups.map((name, index) => ({
