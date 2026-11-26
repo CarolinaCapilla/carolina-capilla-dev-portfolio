@@ -23,9 +23,9 @@ useSeoMeta({
 	title: 'Work - Carolina Capilla',
 	ogTitle: 'Work - Carolina Capilla',
 	description:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Full Stack Developer specializing in building modern web applications.',
+		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
 	ogDescription:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Full Stack Developer specializing in building modern web applications.',
+		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
 	ogImage: '/portfolio.png',
 	twitterCard: 'summary_large_image'
 })

@@ -57,6 +57,8 @@
 						<div
 							class="flex w-full md:w-42 shrink-0 flex-col items-center md:items-start gap-3 md:-ml-8"
 						>
+							<!-- Prettier self-closes void elements; the repo's ESLint rule wants them open. -->
+							<!-- prettier-ignore -->
 							<img
 								:src="person.avatar"
 								alt="Avatar"
@@ -112,9 +114,11 @@
 								</a>
 							</div>
 
-							<div class="mt-4">
+							<div class="mt-4 flex flex-wrap gap-3 justify-center md:justify-start">
 								<a
-									href="/Carolina-Capilla-Resume.pdf"
+									v-for="cv in cvDownloads"
+									:key="cv.href"
+									:href="cv.href"
 									download
 									class="inline-flex items-center gap-2 rounded-md px-4 py-2 font-semibold transition-colors"
 									:class="
@@ -124,7 +128,7 @@
 									"
 								>
 									<Icon name="mdi:download" size="18" />
-									Download CV
+									{{ cv.label }}
 								</a>
 							</div>
 
@@ -160,11 +164,7 @@
 							</ul>
 
 							<div v-if="exp.tags?.length" class="mt-3 flex flex-wrap gap-2">
-								<span
-									v-for="(tag, ti) in exp.tags"
-									:key="ti"
-									:class="[chipClass, 'px-3 text-sm']"
-								>
+								<span v-for="(tag, ti) in exp.tags" :key="ti" :class="[chipClass, 'px-3 text-sm']">
 									<Icon
 										v-if="tag.icon"
 										:name="tag.icon"
@@ -237,20 +237,21 @@
 </template>
 
 <script setup lang="ts">
-import { person, social, aboutContent } from '@/data/about'
+import { person, social, aboutContent, cvDownloads } from '@/data/about'
 import { useThemeClasses } from '@/data/theme'
 
 useSeoMeta({
 	title: 'About - Carolina Capilla',
 	ogTitle: 'About - Carolina Capilla',
 	description:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Full Stack Developer specializing in building modern web applications.',
+		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
 	ogDescription:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Full Stack Developer specializing in building modern web applications.',
+		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
 	ogImage: '/portfolio.png',
 	twitterCard: 'summary_large_image'
 })
 const { textClass, chipClass, cardClass, socialClass } = useThemeClasses()
+
 const colorMode = useColorMode()
 const isDark = computed(() => colorMode.value === 'dark')
 

@@ -135,13 +135,13 @@ export const aboutContent = {
 				timeframe: '2021 - 2025',
 				role: 'Intermediate Full Stack Developer',
 				achievements: [
-					'Developed and maintained multiple production-level web applications utilizing Laravel 10 and Vue 3 Composition API, ensuring scalable solutions for diverse client needs.',
+					'Developed and maintained multiple production-level web applications utilising Laravel 10 and Vue 3 Composition API, ensuring scalable solutions for diverse client needs.',
 					'Led the migration of a legacy Vue 2 application to Vue 3, resulting in a 40% improvement in application performance.',
-					'Designed, built, and optimized RESTful APIs for data-driven features and reporting dashboards, incorporating caching strategies and query optimization techniques to enhance performance.',
+					'Designed, built, and optimised RESTful APIs for data-driven features and reporting dashboards, incorporating caching strategies and query optimisation techniques to enhance performance.',
 					'Collaborated with cross-functional teams including product managers, designers, and quality assurance engineers to deliver client-focused solutions from initial requirements gathering through successful deployment.',
 					'Designed and maintained MySQL databases, ensuring data integrity, security, and optimal query performance for business-critical applications.',
 					'Enhanced web application performance by implementing lazy loading, code splitting, and tree-shaking in Vue, substantially reducing initial bundle size and improving time-to-interactive for end users.',
-					'Actively participated in agile development processes, utilizing Jira and Asana for task management and Slack for team communication, consistently meeting project milestones.'
+					'Actively participated in agile development processes, utilising Jira and Asana for task management and Slack for team communication, consistently meeting project milestones.'
 				],
 				images: [],
 				tags: [
