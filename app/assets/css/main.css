@@ -3,9 +3,11 @@
 /* Make dark: utilities follow the site's theme toggle (the .dark class from color-mode), not the OS setting */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Smooth scrolling for in-page anchors */
-html {
-	scroll-behavior: smooth;
+/* Smooth scrolling for in-page anchors, unless the visitor asks for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
 /* App theming */

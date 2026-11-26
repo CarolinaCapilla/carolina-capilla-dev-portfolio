@@ -99,7 +99,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useThemeClasses } from '@/data/theme'
-import type { Project } from '@/data/work'
+import type { Project } from '@/types/project'
 
 const { textClass, chipClass, cardClass } = useThemeClasses()
 

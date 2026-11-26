@@ -1,19 +1,5 @@
 import { crmCaseStudy } from '@/data/case-studies'
-
-export type ProjectTag = { name: string; icon?: string }
-
-export type Project = {
-	id: number
-	title: string
-	description: string
-	image: string
-	tags?: ProjectTag[]
-	// Internal page on this site, such as a case study
-	to?: string
-	link?: string
-	source?: string
-	isPortfolio?: boolean
-}
+import type { Project } from '@/types/project'
 
 const crmTagIcons: Record<string, string> = {
 	Laravel: 'simple-icons:laravel',
@@ -50,9 +36,9 @@ export const projects: Project[] = [
 	},
 	{
 		id: 2,
-		title: 'Valorant Skill Collector',
+		title: 'Valorant Skin Collector',
 		description:
-			'A Nuxt-based web platform utilizing the Riot API to fetch weapon skin data, allowing users to browse, discover, create collections, and maintain a wishlist.',
+			'A Nuxt-based web platform utilising the Riot API to fetch weapon skin data, allowing users to browse, discover, create collections, and maintain a wishlist.',
 		image: '/valorant_skin_collector_main.png',
 		tags: [
 			{ name: 'Nuxt', icon: 'simple-icons:nuxtdotjs' },
@@ -72,7 +58,7 @@ export const projects: Project[] = [
 		id: 3,
 		title: 'Trader Floor AI Simulator',
 		description:
-			'A sandbox trading floor where multiple AI traders research, decide, and trade on a schedule. Real‑time Gradio dashboard, local account database, and pluggable MCP servers for market data, accounts, and notifications — powered by OpenAI.',
+			'A sandbox trading floor where multiple AI traders research, decide, and trade on a schedule. Real‑time Gradio dashboard, local account database, and pluggable MCP servers for market data, accounts, and notifications, powered by OpenAI.',
 		image: '/trader-ai.png',
 		tags: [
 			{ name: 'OpenAI', icon: 'simple-icons:openai' },
