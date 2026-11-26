@@ -12,5 +12,11 @@ export default defineNuxtConfig({
 		classSuffix: '',
 		preference: 'dark',
 		fallback: 'dark'
+	},
+	runtimeConfig: {
+		public: {
+			// Assistant API base URL, set with NUXT_PUBLIC_ASSISTANT_API_URL. Empty means demo answers.
+			assistantApiUrl: ''
+		}
 	}
 })

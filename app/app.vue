@@ -6,6 +6,8 @@
 			<NuxtPage />
 		</main>
 		<Footer />
+		<CommandPalette />
+		<AssistantPanel />
 	</div>
 </template>
 

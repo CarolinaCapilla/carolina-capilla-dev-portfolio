@@ -42,6 +42,23 @@
 				<div class="mx-0 h-6 w-px" :class="dividerClass" />
 				<button
 					type="button"
+					class="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full text-xs sm:w-auto sm:px-4"
+					:class="linkBase"
+					aria-label="Search and commands"
+					:aria-keyshortcuts="shortcutKeys || undefined"
+					@click="openCommandPalette"
+				>
+					<Icon name="ph:magnifying-glass" size="14" aria-hidden="true" />
+					<span class="hidden sm:inline">Search</span>
+					<kbd
+						v-if="shortcutLabel"
+						class="hidden rounded-md border border-b-2 px-1.5 py-px font-mono text-[11px] font-semibold md:inline"
+						:class="kbdClass"
+						>{{ shortcutLabel }}</kbd
+					>
+				</button>
+				<button
+					type="button"
 					class="inline-flex h-9 w-9 items-center justify-center rounded-full leading-[0]"
 					:class="linkBase"
 					aria-label="Toggle theme"
@@ -66,6 +83,8 @@
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { person } from '@/data/about'
+import { isApplePlatform } from '@/data/commands'
+import { useCommandPalette } from '@/composables/useSiteUi'
 import { useColorMode } from '#imports'
 
 const route = useRoute()
@@ -113,9 +132,23 @@ const updateTime = () => {
 	currentTime.value = fmt.format(now)
 }
 
+// Command palette trigger. The shortcut hint is worked out on the client only, so the server
+// render has none and hydration matches.
+const { open: openCommandPalette } = useCommandPalette()
+const shortcutLabel = ref('')
+const shortcutKeys = ref('')
+const kbdClass = computed(() =>
+	isDark.value
+		? 'border-neutral-700 bg-neutral-800/80 text-neutral-400'
+		: 'border-neutral-300 bg-neutral-100 text-neutral-600'
+)
+
 onMounted(() => {
 	updateTime()
 	timer = window.setInterval(updateTime, 1000)
+	const apple = isApplePlatform()
+	shortcutLabel.value = apple ? 'Cmd K' : 'Ctrl K'
+	shortcutKeys.value = apple ? 'Meta+K' : 'Control+K'
 })
 
 onBeforeUnmount(() => {
