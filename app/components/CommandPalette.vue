@@ -7,6 +7,7 @@
 				class="w-full max-w-[620px] overflow-hidden rounded-[14px] border"
 				:class="ui.panel"
 				@keydown.capture="onPanelKeydown"
+				@blur.capture="onPanelBlur"
 			>
 				<DialogTitle class="sr-only">Command palette</DialogTitle>
 
@@ -276,7 +277,8 @@ let returnFocusTo: HTMLElement | null = null
 let pending: { command: Command; result?: ReturnType<Command['run']> } | null = null
 
 function onSelect(command: Command | null) {
-	if (!command) return
+	// Backstop for onPanelBlur: nothing runs once the palette has closed.
+	if (!command || !isOpen.value) return
 	pending = command.deferred ? { command } : { command, result: command.run() }
 	palette.close()
 }
@@ -325,6 +327,13 @@ function onPanelKeydown(event: KeyboardEvent) {
 	event.preventDefault()
 	event.stopPropagation()
 	if (event.key === 'Escape') palette.close()
+}
+
+// Headless UI's combobox also selects the highlighted option whenever the search box loses focus:
+// on Esc, a backdrop click or a switch to another app, which ran Home. Only Enter or a click should
+// run a command, so the input's blur stops here, in the capture phase, before it reaches the input.
+function onPanelBlur(event: FocusEvent) {
+	if (event.target instanceof HTMLInputElement) event.stopPropagation()
 }
 
 function downloadFile(href: string) {

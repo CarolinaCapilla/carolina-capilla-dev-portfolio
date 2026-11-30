@@ -44,6 +44,10 @@ import { useThemeClasses } from '@/data/theme'
 
 type ViewMode = 'terminal' | 'minimal'
 
+// The floating "Ask my assistant" button would cover the command chips on small phones. The
+// terminal's ask command and the command palette still open the assistant here.
+definePageMeta({ hideAssistantLauncher: true })
+
 const title = 'Terminal - Carolina Capilla'
 const description =
 	'An optional terminal view of the portfolio: type commands to read about my work, projects and CV.'

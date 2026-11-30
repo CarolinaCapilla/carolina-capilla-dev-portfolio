@@ -1,6 +1,6 @@
 <template>
 	<ClientOnly>
-		<AssistantLauncher v-show="!isOpen" ref="launcher" />
+		<AssistantLauncher v-show="!isOpen && !route.meta.hideAssistantLauncher" ref="launcher" />
 
 		<TransitionRoot
 			as="template"
@@ -216,6 +216,7 @@ import {
 	TransitionChild,
 	TransitionRoot
 } from '@headlessui/vue'
+import { useRoute } from '#imports'
 import AssistantLauncher from '@/components/AssistantLauncher.vue'
 import {
 	ASSISTANT_HISTORY_TURNS,
@@ -253,6 +254,8 @@ const COUNTER_FROM = ASSISTANT_MAX_MESSAGE_LENGTH - 100
 
 const { isOpen, pendingQuestion, close } = useAssistantPanel()
 const api = useAssistantApi()
+// A page hides the floating launcher with definePageMeta({ hideAssistantLauncher: true }).
+const route = useRoute()
 const { isDark, textClass } = useThemeClasses()
 
 const launcher = useTemplateRef<InstanceType<typeof AssistantLauncher>>('launcher')
