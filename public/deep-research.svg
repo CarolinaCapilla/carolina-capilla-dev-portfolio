@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="Deep Research AI Agent: a research topic goes through a research manager with planner, search and writer agents, which produce a report and an email summary">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#16132b"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#737373"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <rect width="800" height="560" fill="url(#glow)"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="60" y="104" font-size="22" font-weight="600" fill="#a5b4fc">Multi-agent pipeline</text>
+
+    <g stroke="#737373" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M240 320H292"/>
+      <path d="M500 280L562 236"/>
+      <path d="M500 360L562 404"/>
+    </g>
+
+    <rect x="60" y="270" width="180" height="100" rx="18" fill="#171717" stroke="#525252" stroke-width="2"/>
+    <text x="150" y="314" font-size="26" font-weight="600" fill="#e5e5e5" text-anchor="middle">Research</text>
+    <text x="150" y="346" font-size="26" font-weight="600" fill="#e5e5e5" text-anchor="middle">topic</text>
+
+    <rect x="300" y="190" width="200" height="260" rx="20" fill="#1e1b3a" stroke="#818cf8" stroke-width="2"/>
+    <text x="400" y="236" font-size="26" font-weight="600" fill="#f5f5f5" text-anchor="middle">Research</text>
+    <text x="400" y="268" font-size="26" font-weight="600" fill="#f5f5f5" text-anchor="middle">manager</text>
+    <g font-size="17" fill="#e0e7ff" text-anchor="middle">
+      <rect x="324" y="290" width="152" height="40" rx="10" fill="#26224a" stroke="#4f46a5"/>
+      <text x="400" y="316">Planner</text>
+      <rect x="324" y="340" width="152" height="40" rx="10" fill="#26224a" stroke="#4f46a5"/>
+      <text x="400" y="366">Web search</text>
+      <rect x="324" y="390" width="152" height="40" rx="10" fill="#26224a" stroke="#4f46a5"/>
+      <text x="400" y="416">Writer</text>
+    </g>
+
+    <rect x="570" y="190" width="170" height="90" rx="18" fill="#171717" stroke="#525252" stroke-width="2"/>
+    <text x="655" y="244" font-size="26" font-weight="600" fill="#e5e5e5" text-anchor="middle">Report</text>
+
+    <rect x="570" y="360" width="170" height="90" rx="18" fill="#171717" stroke="#525252" stroke-width="2"/>
+    <text x="655" y="401" font-size="24" font-weight="600" fill="#e5e5e5" text-anchor="middle">Email</text>
+    <text x="655" y="430" font-size="24" font-weight="600" fill="#e5e5e5" text-anchor="middle">summary</text>
+  </g>
+</svg>

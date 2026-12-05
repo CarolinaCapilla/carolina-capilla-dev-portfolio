@@ -14,7 +14,7 @@ import HomeProofRow from '@/components/HomeProofRow.vue'
 import TechMarquee from '@/components/TechMarquee.vue'
 import { crmCaseStudy } from '@/data/case-studies'
 
-const title = 'Carolina Capilla - Software Engineer, backend and AI integrations'
+const title = 'Carolina Capilla - Software engineer, backend and AI integrations'
 const description =
 	'Carolina Capilla is a software engineer who builds the backends and integrations that connect AI to real products: MCP, CRM syncs and agents.'
 
@@ -23,7 +23,7 @@ useSeoMeta({
 	ogTitle: title,
 	description,
 	ogDescription: description,
-	ogImage: '/portfolio.png',
+	ogImage: '/portfolio-home.png',
 	twitterCard: 'summary_large_image'
 })
 </script>

@@ -23,7 +23,7 @@
 									:class="textClass"
 								>
 									<Icon name="ic:sharp-horizontal-rule" size="14" class="text-neutral-500" />
-									<span>Work Experience</span>
+									<span>Work experience</span>
 								</a>
 							</li>
 							<li v-if="aboutContent.studies.display">
@@ -65,7 +65,7 @@
 								class="h-32 w-32 md:h-42 md:w-42 rounded-full object-cover"
 							>
 							<div
-								class="flex w-full items-center justify-center gap-2 text-sm md:text-m text-cyan-500 text-center"
+								class="flex w-full items-center justify-center gap-2 text-sm md:text-m text-cyan-700 dark:text-cyan-500 text-center"
 							>
 								<Icon
 									v-if="person.locationIcon"
@@ -93,7 +93,9 @@
 							>
 								{{ person.name }}
 							</h1>
-							<p class="mt-2 text-lg md:text-xl text-neutral-300">{{ person.role }}</p>
+							<p class="mt-2 text-lg md:text-xl text-neutral-600 dark:text-neutral-300">
+								{{ person.role }}
+							</p>
 
 							<div class="mt-4 flex flex-wrap gap-3 justify-center md:justify-start">
 								<a
@@ -155,9 +157,13 @@
 								<div class="text-base sm:text-lg font-medium" :class="textClass">
 									{{ exp.company }}
 								</div>
-								<div class="text-neutral-400 text-xs sm:text-sm">{{ exp.timeframe }}</div>
+								<div class="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm">
+									{{ exp.timeframe }}
+								</div>
 							</div>
-							<div class="mt-1 text-cyan-500 text-xs sm:text-sm">{{ exp.role }}</div>
+							<div class="mt-1 text-cyan-700 dark:text-cyan-500 text-xs sm:text-sm">
+								{{ exp.role }}
+							</div>
 
 							<ul class="mt-3 list-disc space-y-1 pl-5 text-sm sm:text-base" :class="textClass">
 								<li v-for="(a, ai) in exp.achievements" :key="ai">{{ a }}</li>
@@ -240,14 +246,16 @@
 import { person, social, aboutContent, cvDownloads } from '@/data/about'
 import { useThemeClasses } from '@/data/theme'
 
+const title = 'About - Carolina Capilla'
+const description =
+	'Carolina Capilla, software engineer (backend and AI integrations) with 5+ years of Laravel and Vue: work experience, studies, skills and CV downloads.'
+
 useSeoMeta({
-	title: 'About - Carolina Capilla',
-	ogTitle: 'About - Carolina Capilla',
-	description:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
-	ogDescription:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
-	ogImage: '/portfolio.png',
+	title,
+	ogTitle: title,
+	description,
+	ogDescription: description,
+	ogImage: '/portfolio-home.png',
 	twitterCard: 'summary_large_image'
 })
 const { textClass, chipClass, cardClass, socialClass } = useThemeClasses()

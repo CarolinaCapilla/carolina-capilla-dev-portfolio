@@ -57,7 +57,7 @@ useSeoMeta({
 	ogTitle: title,
 	description,
 	ogDescription: description,
-	ogImage: '/portfolio.png',
+	ogImage: '/portfolio-home.png',
 	twitterCard: 'summary_large_image'
 })
 

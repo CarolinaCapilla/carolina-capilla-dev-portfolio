@@ -57,7 +57,7 @@ export const person: Person = {
 	firstName: 'Carolina',
 	lastName: 'Capilla',
 	name: 'Carolina Capilla',
-	role: 'Software Engineer, backend and AI integrations',
+	role: 'Software engineer, backend and AI integrations',
 	avatar: '/avatar.jpeg',
 	email: 'carolina.capilla@gmail.com',
 	location: 'Europe/Madrid',
@@ -103,7 +103,7 @@ export const aboutContent = {
 	},
 	work: {
 		display: true,
-		title: 'Work Experience',
+		title: 'Work experience',
 		experiences: [
 			{
 				company: 'ICEF (Train Your Agents platform)',
@@ -147,7 +147,7 @@ export const aboutContent = {
 				tags: [
 					{ name: 'PHP', icon: 'simple-icons:php' },
 					{ name: 'Laravel', icon: 'simple-icons:laravel' },
-					{ name: 'Javascript', icon: 'simple-icons:javascript' },
+					{ name: 'JavaScript', icon: 'simple-icons:javascript' },
 					{ name: 'Vue', icon: 'simple-icons:vuedotjs' },
 					{ name: 'Vuetify', icon: 'simple-icons:vuetify' },
 					{ name: 'Pinia', icon: 'simple-icons:pinia' },

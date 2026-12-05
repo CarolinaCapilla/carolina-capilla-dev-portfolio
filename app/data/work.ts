@@ -1,4 +1,4 @@
-import { crmCaseStudy } from '@/data/case-studies'
+import { assistantCaseStudy, crmCaseStudy } from '@/data/case-studies'
 import type { Project } from '@/types/project'
 
 const crmTagIcons: Record<string, string> = {
@@ -8,6 +8,15 @@ const crmTagIcons: Record<string, string> = {
 	'HubSpot API': 'simple-icons:hubspot',
 	'Salesforce API': 'simple-icons:salesforce',
 	Webhooks: 'mdi:webhook'
+}
+
+const assistantTagIcons: Record<string, string> = {
+	Python: 'simple-icons:python',
+	FastAPI: 'simple-icons:fastapi',
+	'OpenAI API': 'simple-icons:openai',
+	RAG: 'mdi:database-search-outline',
+	BM25: 'mdi:text-search',
+	'LLM evaluation': 'mdi:clipboard-check-outline'
 }
 
 export const projects: Project[] = [
@@ -20,11 +29,19 @@ export const projects: Project[] = [
 		to: crmCaseStudy.to
 	},
 	{
+		id: 6,
+		title: assistantCaseStudy.title,
+		description: assistantCaseStudy.summary,
+		image: '/assistant-case-study.svg',
+		tags: assistantCaseStudy.tags.map((name) => ({ name, icon: assistantTagIcons[name] })),
+		to: assistantCaseStudy.to
+	},
+	{
 		id: 1,
-		title: 'Portfolio Website',
+		title: 'Portfolio website',
 		description:
-			'A modern personal portfolio built with Nuxt, Typescript, and Tailwind CSS, featuring light and dark themes.',
-		image: '/portfolio.png',
+			'This site, built with Nuxt, TypeScript and Tailwind CSS: case studies, a chat panel for questions about me, a command palette and a terminal view, in light and dark themes.',
+		image: '/portfolio-card.png',
 		tags: [
 			{ name: 'Nuxt', icon: 'simple-icons:nuxtdotjs' },
 			{ name: 'Tailwind', icon: 'simple-icons:tailwindcss' },
@@ -85,7 +102,7 @@ export const projects: Project[] = [
 		title: 'Deep Research AI Agent',
 		description:
 			'An AI agent that conducts in-depth research on a given topic, leveraging OpenAI to read sources and generate concise summaries or email notes, accessible through a lightweight Gradio UI.',
-		image: '/placeholder-work.svg',
+		image: '/deep-research.svg',
 		tags: [
 			{ name: 'OpenAI', icon: 'simple-icons:openai' },
 			{ name: 'Gradio', icon: 'simple-icons:gradio' },

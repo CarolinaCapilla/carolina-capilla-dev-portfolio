@@ -108,7 +108,7 @@ import {
 import { navigateTo } from '#imports'
 import { useAssistantPanel, useCommandPalette } from '@/composables/useSiteUi'
 import { cvDownloads, person, social } from '@/data/about'
-import { crmCaseStudy } from '@/data/case-studies'
+import { assistantCaseStudy, crmCaseStudy } from '@/data/case-studies'
 import { commandGroups, isApplePlatform, scoreCommand, type Command } from '@/data/commands'
 import { useThemeClasses } from '@/data/theme'
 
@@ -156,6 +156,14 @@ const commands: Command[] = [
 		hint: 'Case study',
 		keywords: ['case study', 'icef', 'hubspot', 'salesforce'],
 		run: goTo(crmCaseStudy.to)
+	},
+	{
+		id: 'go-assistant-case-study',
+		group: 'Go to',
+		title: assistantCaseStudy.title,
+		hint: 'Case study',
+		keywords: ['case study', 'ai', 'rag', 'evaluation', 'chat'],
+		run: goTo(assistantCaseStudy.to)
 	},
 	{
 		id: 'go-terminal',

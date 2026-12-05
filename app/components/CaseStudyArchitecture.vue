@@ -55,8 +55,8 @@
 				</g>
 				<g font-size="12" class="fill-neutral-600 dark:fill-neutral-400">
 					<text x="220" y="101" text-anchor="middle">{{ diagram.eventsLabel }}</text>
-					<text x="506" y="62">{{ diagram.oauthLabel }}</text>
-					<text x="506" y="198">{{ diagram.oauthLabel }}</text>
+					<text x="506" y="62">{{ diagram.targets[0].label }}</text>
+					<text x="506" y="198">{{ diagram.targets[1].label }}</text>
 				</g>
 
 				<!-- Training platform -->
@@ -128,8 +128,8 @@
 					</text>
 				</g>
 
-				<!-- CRMs -->
-				<g v-for="(crm, i) in diagram.crms" :key="crm">
+				<!-- Targets on the right, with an optional second line -->
+				<g v-for="(target, i) in diagram.targets" :key="target.title">
 					<rect
 						x="604"
 						:y="34 + i * 118"
@@ -140,13 +140,23 @@
 					/>
 					<text
 						x="678"
-						:y="71 + i * 118"
+						:y="(target.detail ? 62 : 71) + i * 118"
 						text-anchor="middle"
 						font-size="14"
 						font-weight="600"
 						class="fill-neutral-800 dark:fill-neutral-200"
 					>
-						{{ crm }}
+						{{ target.title }}
+					</text>
+					<text
+						v-if="target.detail"
+						x="678"
+						:y="81 + i * 118"
+						text-anchor="middle"
+						font-size="12"
+						class="fill-neutral-600 dark:fill-neutral-400"
+					>
+						{{ target.detail }}
 					</text>
 				</g>
 

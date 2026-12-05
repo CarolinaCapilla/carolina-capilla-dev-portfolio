@@ -1,5 +1,5 @@
 <template>
-	<section class="max-w-5xl mx-auto px-6 py-18">
+	<section class="max-w-5xl mx-auto px-6 pt-24 pb-18">
 		<!-- <h2 class="text-3xl font-bold text-neutral-900 dark:text-white mb-6">My Work</h2> -->
 		<ProjectFilters
 			:tags="tags"
@@ -23,10 +23,10 @@ useSeoMeta({
 	title: 'Work - Carolina Capilla',
 	ogTitle: 'Work - Carolina Capilla',
 	description:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
+		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant, and AI agent projects with OpenAI and MCP.',
 	ogDescription:
-		'Welcome to my portfolio website! I am Carolina Capilla, a passionate Software Engineer focused on backend and AI integrations. I specialise in building modern web applications.',
-	ogImage: '/portfolio.png',
+		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant, and AI agent projects with OpenAI and MCP.',
+	ogImage: '/portfolio-home.png',
 	twitterCard: 'summary_large_image'
 })
 
