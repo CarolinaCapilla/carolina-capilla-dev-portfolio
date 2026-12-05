@@ -47,7 +47,15 @@
 									>
 										<li :class="[itemClass, active ? ui.itemActive : ui.item]">
 											<span class="min-w-0 [overflow-wrap:anywhere]">{{ command.title }}</span>
-											<span class="shrink-0 text-xs" :class="ui.hint">{{ command.hint }}</span>
+											<span class="flex shrink-0 items-center gap-2 text-xs" :class="ui.hint">
+												<kbd
+													v-if="command.shortcut"
+													class="pointer-coarse:hidden"
+													:class="kbdClass"
+													>{{ command.shortcut }}</kbd
+												>
+												{{ command.hint }}
+											</span>
 										</li>
 									</ComboboxOption>
 								</ul>
@@ -64,7 +72,12 @@
 							>
 								<li :class="[itemClass, active ? ui.itemActive : ui.item]">
 									<span class="min-w-0 [overflow-wrap:anywhere]">{{ command.title }}</span>
-									<span class="shrink-0 text-xs" :class="ui.hint">{{ command.hint }}</span>
+									<span class="flex shrink-0 items-center gap-2 text-xs" :class="ui.hint">
+										<kbd v-if="command.shortcut" class="pointer-coarse:hidden" :class="kbdClass">{{
+											command.shortcut
+										}}</kbd>
+										{{ command.hint }}
+									</span>
 								</li>
 							</ComboboxOption>
 						</template>
@@ -109,7 +122,13 @@ import { navigateTo } from '#imports'
 import { useAssistantPanel, useCommandPalette } from '@/composables/useSiteUi'
 import { cvDownload, person, social } from '@/data/about'
 import { assistantCaseStudy, crmCaseStudy } from '@/data/case-studies'
-import { commandGroups, isApplePlatform, scoreCommand, type Command } from '@/data/commands'
+import {
+	commandGroups,
+	isApplePlatform,
+	scoreCommand,
+	terminalShortcutLabel,
+	type Command
+} from '@/data/commands'
 import { useThemeClasses } from '@/data/theme'
 
 const palette = useCommandPalette()
@@ -171,6 +190,7 @@ const commands: Command[] = [
 		title: 'Terminal view',
 		hint: 'View',
 		keywords: ['cli', 'shell', 'command line'],
+		shortcut: terminalShortcutLabel,
 		run: goTo('/terminal')
 	},
 	{
@@ -303,12 +323,27 @@ async function afterClose() {
 	query.value = ''
 	const job = pending
 	pending = null
+	const viaKeyboard = openedWithKeyboard
+	openedWithKeyboard = false
 	await nextTick()
 	await restoreFocus(returnFocusTo)
 	returnFocusTo = null
-	if (!job) return
-	const message = await (job.command.deferred ? job.command.run() : job.result)
+	const message = job ? await (job.command.deferred ? job.command.run() : job.result) : undefined
 	if (message) void showToast(message)
+	else if (viaKeyboard) showTerminalTipOnce()
+}
+
+// Visitors who open the palette from the keyboard are told once about the terminal shortcut.
+const TERMINAL_TIP_KEY = 'cc-terminal-tip-shown'
+
+function showTerminalTipOnce() {
+	try {
+		if (window.localStorage.getItem(TERMINAL_TIP_KEY)) return
+		window.localStorage.setItem(TERMINAL_TIP_KEY, '1')
+	} catch {
+		return // Storage blocked: better no tip than the same tip on every visit.
+	}
+	void showToast(`Tip: ${terminalShortcutLabel} opens the terminal view from any page`)
 }
 
 // Headless UI keeps the rest of the page inert until the dialog unmounts, so focus can take a
@@ -411,12 +446,14 @@ async function showToast(message: string) {
 
 // Cmd K on Apple devices, Ctrl K elsewhere, on every page.
 let applePlatform = false
+let openedWithKeyboard = false
 
 function onGlobalKeydown(event: KeyboardEvent) {
 	if (typeof event.key !== 'string' || event.key.toLowerCase() !== 'k') return
 	if (event.altKey || event.shiftKey || event.repeat) return
 	if (!(applePlatform ? event.metaKey : event.ctrlKey)) return
 	event.preventDefault()
+	if (!isOpen.value) openedWithKeyboard = true
 	palette.toggle()
 }
 

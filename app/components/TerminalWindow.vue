@@ -107,6 +107,9 @@
 			<span
 				><kbd :class="kbdClass">{{ paletteKey }}</kbd> palette</span
 			>
+			<span
+				><kbd :class="kbdClass">{{ terminalShortcutLabel }}</kbd> leave</span
+			>
 		</div>
 	</div>
 </template>
@@ -114,6 +117,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { cvDownload } from '@/data/about'
+import { terminalShortcutLabel } from '@/data/commands'
 import {
 	aboutLines,
 	bootSequence,
@@ -368,6 +372,9 @@ async function run(raw: string) {
 			print([seg(`Theme switched to ${next}.`)])
 			break
 		}
+		case 'curl':
+			await curl(args)
+			break
 		case 'clear':
 			lines.value = []
 			break
@@ -382,6 +389,62 @@ async function run(raw: string) {
 				seg(' to see the commands.')
 			])
 	}
+}
+
+// Left out of help on purpose: a find for visitors who try it. Prints what curl prints for this
+// site in a real terminal (the CV as text, or JSON Resume for /cv.json), then says so.
+async function curl(args: string) {
+	const { host, origin } = window.location
+	const address =
+		args
+			.split(/\s+/)
+			.filter((part) => part && !part.startsWith('-'))
+			.pop() ?? ''
+	let path = '/'
+	if (address.startsWith('/')) {
+		path = address
+	} else if (address) {
+		let url: URL | null = null
+		try {
+			url = new URL(address.includes('://') ? address : `https://${address}`)
+		} catch {
+			url = null
+		}
+		if (!url || url.host !== host) {
+			print([
+				seg(`curl: (6) Could not resolve host: ${url?.host ?? address}`, 'warn'),
+				seg(` (this terminal only reaches ${host})`, 'dim')
+			])
+			return
+		}
+		path = url.pathname
+	}
+
+	const json = path.endsWith('/cv.json')
+	let body = ''
+	try {
+		body = await $fetch<string>(json ? '/cv.json' : '/cv.txt', { responseType: 'text' })
+	} catch {
+		print([seg(`curl: (7) Failed to connect to ${host}. Try again in a moment.`, 'warn')])
+		return
+	}
+	print(...body.replace(/\n+$/, '').split('\n').map(cvLine))
+	print(
+		[],
+		[
+			seg('This works in your own terminal too: ', 'dim'),
+			seg(`curl ${origin}${json ? '/cv.json' : ''}`, 'ok')
+		]
+	)
+}
+
+// Headings in the accent colour and addresses as links.
+function cvLine(line: string): TerminalLine {
+	if (/^[A-Z]{3,}$/.test(line)) return [seg(line, 'accent')]
+	return line
+		.split(/(https?:\/\/[^\s",]+)/)
+		.filter(Boolean)
+		.map((part) => (/^https?:\/\//.test(part) ? { text: part, href: part } : seg(part)))
 }
 
 function submit() {

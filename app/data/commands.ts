@@ -13,9 +13,22 @@ export type Command = {
 	run: () => string | undefined | Promise<string | undefined>
 	// Run after the palette has closed and focus is back, for actions that open another overlay.
 	deferred?: boolean
+	// Keyboard shortcut shown next to the command, for commands that also have one.
+	shortcut?: string
 }
 
 export const commandGroups: CommandGroup[] = ['Go to', 'Actions', 'Links']
+
+// Ctrl + ` opens the terminal view from any page and leaves it again, as it toggles the terminal
+// in VS Code. Ctrl on every platform, Mac included, as in VS Code.
+export const terminalShortcutLabel = 'Ctrl `'
+
+export function isTerminalShortcut(event: KeyboardEvent): boolean {
+	if (!event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat)
+		return false
+	// The key left of 1 on most layouts, or wherever the layout puts the backtick.
+	return event.code === 'Backquote' || event.key === '`'
+}
 
 // Browser only: call from onMounted or an event handler.
 export function isApplePlatform(): boolean {
