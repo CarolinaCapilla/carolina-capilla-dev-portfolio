@@ -76,6 +76,8 @@ export type CaseStudyPage = {
 	heading: string
 	lead: string
 	meta: { label: string; value: string }[]
+	// Link to the code, shown under the tags
+	source?: { label: string; href: string }
 	tocLabel: string
 	problem: CaseStudySection & { paragraphs: string[] }
 	approach: CaseStudySection & { paragraphs: string[] }
@@ -217,7 +219,7 @@ export const assistantCaseStudy: CaseStudySummary = {
 	title: 'Portfolio assistant',
 	context: 'Personal project',
 	summary:
-		'An assistant that answers questions about me from my CVs, with citations, and says when something is not covered. I measured it against the course version it started from, over seven rounds of fixes and six held-out test sets.',
+		'An assistant that answers questions about me from my CV, with citations, and says when something is not covered. I measured it against the course version it started from, over seven rounds of fixes and six held-out test sets.',
 	stats: [
 		{
 			value: '29 to 30',
@@ -245,13 +247,17 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 	},
 	breadcrumb: { workLabel: 'Work', context: 'Personal project' },
 	heading: 'An assistant that says when it does not know',
-	lead: "A chat panel that answers recruiters' and engineers' questions about me from my CVs and notes, cites its sources, and does not invent experience, go along with a false premise or do unrelated work for whoever asks.",
+	lead: "A chat panel that answers recruiters' and engineers' questions about me from my CV and notes, cites its sources, and does not invent experience, go along with a false premise or do unrelated work for whoever asks.",
 	meta: [
 		{ label: 'Role', value: 'Sole developer, build and evaluation' },
 		{ label: 'Timeline', value: '25 to 30 November 2026' },
 		{ label: 'Stack', value: 'Python, FastAPI, OpenAI API, Nuxt' },
-		{ label: 'Status', value: 'Evaluated; this site shows demo answers until it is hosted' }
+		{ label: 'Status', value: 'Evaluated and live on this site' }
 	],
+	source: {
+		label: 'View the code on GitHub',
+		href: 'https://github.com/CarolinaCapilla/portfolio-assistant'
+	},
 	tocLabel: 'On this page',
 	problem: {
 		id: 'problem',
@@ -280,7 +286,7 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 		diagram: {
 			title: 'Architecture of the portfolio assistant',
 			description:
-				"The portfolio's chat panel sends the visitor's question and the last few turns to the assistant API. Inside the API, a first model call classifies the request, and requests that are not about me get a fixed reply. Otherwise hybrid retrieval finds passages in my CVs and notes, a second call answers with citations, and a third labels the reply answered or not covered. The model calls go to OpenAI, and questions my sources do not cover are logged.",
+				"The portfolio's chat panel sends the visitor's question and the last few turns to the assistant API. Inside the API, a first model call classifies the request, and requests that are not about me get a fixed reply. Otherwise hybrid retrieval finds passages in my CV and notes, a second call answers with citations, and a third labels the reply answered or not covered. The model calls go to OpenAI, and questions my sources do not cover are logged.",
 			scrollHint: 'Scroll sideways to see the whole diagram',
 			platform: { title: 'Portfolio chat panel', lines: ['Visitor question', 'Last few turns'] },
 			service: {
@@ -294,7 +300,7 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 			},
 			targets: [
 				{ title: 'OpenAI', detail: 'gpt-4o-mini', label: 'model calls' },
-				{ title: 'My sources', detail: 'CVs and notes', label: 'retrieval' }
+				{ title: 'My sources', detail: 'CV and notes', label: 'retrieval' }
 			],
 			monitoring: 'Unknown-question log',
 			eventsLabel: 'question'
@@ -365,7 +371,6 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 		navLabel: 'Limits and next steps',
 		title: 'Limits and what I would do next',
 		items: [
-			'The chat panel on this site shows demo answers for now. The real assistant runs locally until it is hosted.',
 			'The test sets are small: 70 tuning questions and 32 per held-out set. I tuned against the tuning set, so its scores are optimistic; that is what the held-out sets are for.',
 			'The last round of fixes, which corrects a wrong number of years and says when a requested figure is missing, was checked on one tuning run only, with no held-out set.',
 			'On sources this small, one big prompt is already accurate. Retrieval earns its place through consistency, declining the wrong requests and citations, and matters more as the sources grow.',

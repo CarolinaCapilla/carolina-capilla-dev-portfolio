@@ -14,7 +14,7 @@
 				class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition duration-300 group-hover:opacity-100 focus-within:opacity-100"
 				:class="{ 'opacity-100': showOverlay && isMobile }"
 			>
-				<template v-if="project.to">
+				<div v-if="project.to" class="flex flex-col items-center gap-2">
 					<NuxtLink
 						:to="project.to"
 						:class="overlayPillClass"
@@ -24,7 +24,18 @@
 						<Icon name="lucide:book-open-text" size="18" aria-hidden="true" />
 						<span>Read the case study</span>
 					</NuxtLink>
-				</template>
+					<a
+						v-if="project.source"
+						:href="project.source"
+						target="_blank"
+						rel="noopener"
+						:class="overlayPillClass"
+						@click.stop
+					>
+						<Icon name="simple-icons:github" size="18" />
+						<span>View Source Code</span>
+					</a>
+				</div>
 				<template v-else-if="project.isPortfolio">
 					<div class="flex flex-col items-center gap-2 text-white">
 						<span class="rounded-full bg-black/70 px-3 py-1.5 text-lg font-semibold">

@@ -27,6 +27,18 @@
 			<li v-for="tag in page.tags" :key="tag" :class="[chipClass, 'px-3']">{{ tag }}</li>
 		</ul>
 
+		<a
+			v-if="page.source"
+			:href="page.source.href"
+			target="_blank"
+			rel="noopener"
+			class="mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
+			:class="linkClass"
+		>
+			<Icon name="simple-icons:github" size="16" aria-hidden="true" />
+			{{ page.source.label }}
+		</a>
+
 		<dl class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
 			<div
 				v-for="item in page.meta"

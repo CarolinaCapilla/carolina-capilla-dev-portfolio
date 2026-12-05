@@ -49,7 +49,7 @@
 										</span>
 									</div>
 									<DialogDescription class="mt-0.5 text-xs" :class="dimClass">
-										Answers come from her CVs and notes
+										Answers come from her CV and notes
 									</DialogDescription>
 								</div>
 								<button
@@ -74,7 +74,7 @@
 							>
 								<div :class="[bubbleBase, botBubbleClass]">
 									<span class="sr-only">Assistant: </span>Hi. I answer questions about
-									{{ person.firstName }} from her CVs and notes, and I'll tell you when something is
+									{{ person.firstName }} from her CV and notes, and I'll tell you when something is
 									not in them. What would you like to know?
 								</div>
 
@@ -100,7 +100,7 @@
 											:class="notCoveredChipClass"
 										>
 											<Icon name="lucide:circle-help" size="12" aria-hidden="true" />
-											Not in her CVs or notes
+											Not in her CV or notes
 										</p>
 										<ul
 											v-if="message.kind !== 'off_topic' && message.citations.length"
@@ -196,7 +196,7 @@
 								class="px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px]"
 								:class="dimClass"
 							>
-								AI-generated from her CVs and notes. Check the cited sources for anything important.
+								AI-generated from her CV and notes. Check the cited sources for anything important.
 							</p>
 						</DialogPanel>
 					</TransitionChild>

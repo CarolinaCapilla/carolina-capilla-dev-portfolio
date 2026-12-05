@@ -34,7 +34,8 @@ export const projects: Project[] = [
 		description: assistantCaseStudy.summary,
 		image: '/assistant-case-study.svg',
 		tags: assistantCaseStudy.tags.map((name) => ({ name, icon: assistantTagIcons[name] })),
-		to: assistantCaseStudy.to
+		to: assistantCaseStudy.to,
+		source: 'https://github.com/CarolinaCapilla/portfolio-assistant'
 	},
 	{
 		id: 1,
