@@ -71,20 +71,6 @@ export const projects: Project[] = [
 		link: 'https://valorant-skin-collector.vercel.app',
 		source: 'https://github.com/CarolinaCapilla/valorant-skin-collector'
 	},
-	{
-		id: 3,
-		title: 'Trader Floor AI Simulator',
-		description:
-			'A sandbox trading floor where multiple AI traders research, decide, and trade on a schedule. Real‑time Gradio dashboard, local account database, and pluggable MCP servers for market data, accounts, and notifications, powered by OpenAI.',
-		image: '/trader-ai.png',
-		tags: [
-			{ name: 'OpenAI', icon: 'simple-icons:openai' },
-			{ name: 'Gradio', icon: 'simple-icons:gradio' },
-			{ name: 'MCP', icon: 'gravity-ui:logo-mcp' }
-		],
-		link: 'https://trader-floor-ai-simulator-production.up.railway.app/',
-		source: 'https://github.com/CarolinaCapilla/trader-floor-ai-simulator'
-	},
 	// {
 	//   id: 4,
 	//   title: "Sidekick AI Personal Co-Worker",

@@ -8,7 +8,7 @@ My personal portfolio site, built with Nuxt 4, Vue 3, TypeScript and Tailwind CS
 - **Work** (`/work`): every project, filterable by technology, including two case studies:
   - CRM integration service (`/work/crm-integration-service`)
   - Portfolio assistant (`/work/portfolio-assistant`)
-- **About** (`/about`): experience, studies, skills and CV downloads.
+- **About** (`/about`): experience, studies, skills and a CV to download.
 - **Terminal view** (`/terminal`): an optional way to explore the site by typing commands such as `help`, `projects` and `ask <question>`, with a plain text mode.
 - **Ask my assistant**: a chat panel for questions about my work. It calls the portfolio assistant API when one is configured and shows demo answers otherwise.
 - **Command palette**: Cmd+K on macOS, Ctrl+K elsewhere.
@@ -75,14 +75,14 @@ app/
 │       └── portfolio-assistant.vue       # Case study
 └── types/project.ts       # Project and ProjectTag types
 
-public/                    # Images, social preview image, CV PDFs
+public/                    # Images, social preview image, CV PDF
 ```
 
 ## Editing content
 
 Content lives in `app/data/`, so most changes need no component edits.
 
-- `about.ts`: name, role, location, languages, social links, CV downloads, introduction, experience, studies and skills.
+- `about.ts`: name, role, location, languages, social links, the CV download (`Carolina-Capilla-CV.pdf` in `public/`), introduction, experience, studies and skills.
 - `work.ts`: the project cards. Each card needs `id`, `title`, `description` and `image`. Optional fields: `tags` (a name plus an Iconify icon), `to` for a page on this site, `link` for a live demo and `source` for the code.
 - `case-studies.ts`: the case study pages. To add one, add its data there and create `app/pages/work/<slug>.vue` that renders `<CaseStudyArticle :page="..." />`.
 - `terminal.ts`: the terminal view's commands and output.

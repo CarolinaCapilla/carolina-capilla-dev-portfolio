@@ -23,9 +23,9 @@ useSeoMeta({
 	title: 'Work - Carolina Capilla',
 	ogTitle: 'Work - Carolina Capilla',
 	description:
-		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant, and AI agent projects with OpenAI and MCP.',
+		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant and a deep research AI agent.',
 	ogDescription:
-		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant, and AI agent projects with OpenAI and MCP.',
+		'Case studies and projects by Carolina Capilla: a CRM integration service, an evaluated portfolio assistant and a deep research AI agent.',
 	ogImage: '/portfolio-home.png',
 	twitterCard: 'summary_large_image'
 })

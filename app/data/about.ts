@@ -66,10 +66,7 @@ export const person: Person = {
 }
 
 // Used by the About page, the home page, the command palette and the terminal view.
-export const cvDownloads = [
-	{ id: 'fullstack', label: 'CV: Full-Stack', href: '/Carolina-Capilla-Resume-AI-FullStack.pdf' },
-	{ id: 'backend', label: 'CV: Backend', href: '/Carolina-Capilla-Resume-AI-Backend.pdf' }
-]
+export const cvDownload = { label: 'Download CV', href: '/Carolina-Capilla-CV.pdf' }
 
 export const social: SocialLink[] = [
 	{

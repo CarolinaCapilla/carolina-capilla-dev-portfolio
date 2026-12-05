@@ -33,24 +33,16 @@
 					<Icon name="lucide:sparkles" size="16" aria-hidden="true" />
 					Ask my assistant
 				</button>
-				<a
-					v-for="cv in cvDownloads"
-					:key="cv.id"
-					:href="cv.href"
-					download
-					:class="[buttonBase, ghostClass]"
-				>
+				<a :href="cvDownload.href" download :class="[buttonBase, ghostClass]">
 					<Icon name="lucide:download" size="16" aria-hidden="true" />
-					<span><span class="sr-only">Download </span>{{ cv.label }}</span>
+					{{ cvDownload.label }}
 				</a>
 				<button type="button" :class="[buttonBase, ghostClass]" @click="showContact = true">
 					<Icon name="lucide:mail" size="16" aria-hidden="true" />
 					Contact
 				</button>
 			</div>
-			<p class="mt-4 text-[13px]" :class="dimClass">
-				Two CVs: AI and Full-Stack, AI and Backend. Open to roles in Madrid, hybrid or remote.
-			</p>
+			<p class="mt-4 text-[13px]" :class="dimClass">Open to roles in Madrid, hybrid or remote.</p>
 		</HomeReveal>
 	</section>
 	<ContactModal :open="showContact" @update:open="(v: boolean) => (showContact = v)" />
@@ -61,7 +53,7 @@ import { computed, ref } from 'vue'
 import ContactModal from '@/components/ContactModal.vue'
 import HomeReveal from '@/components/HomeReveal.vue'
 import { useAssistantPanel } from '@/composables/useSiteUi'
-import { cvDownloads, person } from '@/data/about'
+import { cvDownload, person } from '@/data/about'
 import { crmCaseStudy } from '@/data/case-studies'
 import { useThemeClasses } from '@/data/theme'
 

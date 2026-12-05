@@ -113,13 +113,12 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { cvDownloads } from '@/data/about'
+import { cvDownload } from '@/data/about'
 import {
 	aboutLines,
 	bootSequence,
 	caseLines,
 	contactLines,
-	cvCommand,
 	fileName,
 	helpLines,
 	projectsLines,
@@ -355,31 +354,14 @@ async function run(raw: string) {
 				openAssistant()
 			}
 			break
-		case 'cv': {
-			const index = args ? cvDownloads.findIndex((cv) => cv.id === args.toLowerCase()) : 0
-			const cv = cvDownloads[index]
-			if (!cv) {
-				print([
-					seg(`There is no "${args}" CV. Try `),
-					seg(cvDownloads.map((c, i) => cvCommand(i, c.id)).join(' or '), 'ok'),
-					seg('.')
-				])
-				break
-			}
+		case 'cv':
 			print([
 				seg('Downloading '),
-				{ text: fileName(cv.href), href: cv.href, download: true },
+				{ text: fileName(cvDownload.href), href: cvDownload.href, download: true },
 				seg(' ...', 'dim')
 			])
-			const others = cvDownloads.filter((c) => c.id !== cv.id)
-			if (others.length)
-				print([
-					seg('Also available: ', 'dim'),
-					seg(others.map((c) => cvCommand(cvDownloads.indexOf(c), c.id)).join(', '), 'ok')
-				])
-			downloadFile(cv.href)
+			downloadFile(cvDownload.href)
 			break
-		}
 		case 'theme': {
 			const next = isDark.value ? 'light' : 'dark'
 			toggleTheme()

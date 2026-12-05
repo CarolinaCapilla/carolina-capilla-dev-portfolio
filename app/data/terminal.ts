@@ -1,7 +1,7 @@
 // Command definitions and output for the terminal view (/terminal).
 // All portfolio content comes from about.ts, work.ts and case-studies.ts; this file only shapes it into lines.
 
-import { aboutContent, cvDownloads, person, social } from '@/data/about'
+import { aboutContent, person, social } from '@/data/about'
 import { crmCaseStudy } from '@/data/case-studies'
 import { projects } from '@/data/work'
 
@@ -46,20 +46,16 @@ export const fileName = (href: string) => href.split('/').pop() ?? href
 
 export const promptUser = `${person.firstName.toLowerCase()}@portfolio`
 
-// "CV: Full-Stack" becomes "full-stack"
-const cvKind = (label: string) => label.replace(/^CV:\s*/i, '').toLowerCase()
-
-export const cvCommand = (index: number, id: string) => (index === 0 ? 'cv' : `cv ${id}`)
-
 type HelpRow = { usage: string; description: string }
 
-const commandHelp: Record<Exclude<TerminalCommandName, 'cv'>, string> = {
+const commandHelp: Record<TerminalCommandName, string> = {
 	help: 'list the commands',
 	about: 'who I am',
 	skills: 'what I work with',
 	projects: 'things I have built',
 	case: `the ${crmCaseStudy.title} case study`,
 	ask: 'ask the assistant about my work',
+	cv: 'download my CV',
 	contact: 'how to reach me',
 	theme: 'switch between light and dark',
 	clear: 'clear the screen',
@@ -73,10 +69,7 @@ const helpRows: HelpRow[] = [
 	{ usage: 'projects', description: commandHelp.projects },
 	{ usage: 'case', description: commandHelp.case },
 	{ usage: 'ask <question>', description: commandHelp.ask },
-	...cvDownloads.map((cv, index) => ({
-		usage: cvCommand(index, cv.id),
-		description: `download my ${cvKind(cv.label)} CV`
-	})),
+	{ usage: 'cv', description: commandHelp.cv },
 	{ usage: 'contact', description: commandHelp.contact },
 	{ usage: 'theme', description: commandHelp.theme },
 	{ usage: 'clear', description: commandHelp.clear },

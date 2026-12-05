@@ -107,7 +107,7 @@ import {
 } from '@headlessui/vue'
 import { navigateTo } from '#imports'
 import { useAssistantPanel, useCommandPalette } from '@/composables/useSiteUi'
-import { cvDownloads, person, social } from '@/data/about'
+import { cvDownload, person, social } from '@/data/about'
 import { assistantCaseStudy, crmCaseStudy } from '@/data/case-studies'
 import { commandGroups, isApplePlatform, scoreCommand, type Command } from '@/data/commands'
 import { useThemeClasses } from '@/data/theme'
@@ -184,19 +184,17 @@ const commands: Command[] = [
 			assistant.open()
 		}
 	},
-	...cvDownloads.map(
-		(cv): Command => ({
-			id: `download-${cv.id}`,
-			group: 'Actions',
-			title: `Download ${cv.label}`,
-			hint: 'PDF',
-			keywords: ['cv', 'resume', 'pdf', cv.id],
-			run: () => {
-				downloadFile(cv.href)
-				return `Downloading ${cv.label}`
-			}
-		})
-	),
+	{
+		id: 'download-cv',
+		group: 'Actions',
+		title: cvDownload.label,
+		hint: 'PDF',
+		keywords: ['cv', 'resume', 'pdf'],
+		run: () => {
+			downloadFile(cvDownload.href)
+			return 'Downloading CV'
+		}
+	},
 	{
 		id: 'copy-email',
 		group: 'Actions',

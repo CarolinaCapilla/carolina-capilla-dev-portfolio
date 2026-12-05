@@ -118,9 +118,7 @@
 
 							<div class="mt-4 flex flex-wrap gap-3 justify-center md:justify-start">
 								<a
-									v-for="cv in cvDownloads"
-									:key="cv.href"
-									:href="cv.href"
+									:href="cvDownload.href"
 									download
 									class="inline-flex items-center gap-2 rounded-md px-4 py-2 font-semibold transition-colors"
 									:class="
@@ -130,7 +128,7 @@
 									"
 								>
 									<Icon name="mdi:download" size="18" />
-									{{ cv.label }}
+									{{ cvDownload.label }}
 								</a>
 							</div>
 
@@ -243,12 +241,12 @@
 </template>
 
 <script setup lang="ts">
-import { person, social, aboutContent, cvDownloads } from '@/data/about'
+import { person, social, aboutContent, cvDownload } from '@/data/about'
 import { useThemeClasses } from '@/data/theme'
 
 const title = 'About - Carolina Capilla'
 const description =
-	'Carolina Capilla, software engineer (backend and AI integrations) with 5+ years of Laravel and Vue: work experience, studies, skills and CV downloads.'
+	'Carolina Capilla, software engineer (backend and AI integrations) with 5+ years of Laravel and Vue: work experience, studies, skills and a CV to download.'
 
 useSeoMeta({
 	title,

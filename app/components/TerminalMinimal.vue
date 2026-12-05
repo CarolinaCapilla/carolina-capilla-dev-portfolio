@@ -99,9 +99,7 @@
 					>
 				</p>
 				<p class="flex flex-wrap gap-x-4 gap-y-1">
-					<a v-for="cv in cvDownloads" :key="cv.id" :href="cv.href" download :class="linkClass">
-						<span class="sr-only">Download </span>{{ cv.label }}
-					</a>
+					<a :href="cvDownload.href" download :class="linkClass">{{ cvDownload.label }}</a>
 				</p>
 			</div>
 		</section>
@@ -115,7 +113,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { aboutContent, cvDownloads, person, social } from '@/data/about'
+import { aboutContent, cvDownload, person, social } from '@/data/about'
 import { crmCaseStudy } from '@/data/case-studies'
 import { otherProjects } from '@/data/terminal'
 import { useThemeClasses } from '@/data/theme'
