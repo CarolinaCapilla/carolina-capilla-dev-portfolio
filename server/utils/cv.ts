@@ -78,6 +78,19 @@ export function jsonResumeBody(origin: string): string {
 	return `${JSON.stringify(jsonResume(origin), null, 2)}\n`
 }
 
+// /healthz: a health check that answers the question a recruiter actually has.
+export function healthBody(): string {
+	const health = {
+		status: 'ok',
+		open_to_work: true,
+		looking_for: `Full-time roles: ${person.role.charAt(0).toLowerCase()}${person.role.slice(1)}`,
+		location: `${CITY}, ${COUNTRY}`,
+		work_modes: ['remote', 'hybrid', 'on-site'],
+		checked_at: new Date().toISOString()
+	}
+	return `${JSON.stringify(health, null, 2)}\n`
+}
+
 // Word wrap at WIDTH. The prefix (such as "- ") starts the first line and the rest hang under it.
 function wrap(text: string, prefix = ''): string[] {
 	const first = `  ${prefix}`

@@ -119,7 +119,9 @@ export function helpLines(): TerminalLine[] {
 	const width = Math.max(...helpRows.map((row) => row.usage.length)) + 2
 	return [
 		[seg('Commands:')],
-		...helpRows.map((row) => [seg(`  ${pad(row.usage, width)}`, 'ok'), seg(row.description)])
+		...helpRows.map((row) => [seg(`  ${pad(row.usage, width)}`, 'ok'), seg(row.description)]),
+		[],
+		[seg('Some commands are not listed. Try what you would type at work.', 'dim')]
 	]
 }
 
@@ -194,5 +196,220 @@ export function contactLines(): TerminalLine[] {
 		]),
 		[],
 		[seg('Type '), seg('cv', 'ok'), seg(' to download my CV.')]
+	]
+}
+
+// Commands left out of help on purpose, for engineers who try what they would type at work:
+// systemctl, git, man, sudo and rm. Everything they print is true; only the format is a joke.
+
+// First developer role (Lenox Park), April 2021, from the CV.
+const CAREER_START = new Date(2021, 3, 1)
+const SERVICE_PID = '2021'
+
+function timeSince(start: Date, now: Date): string {
+	const months = (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth()
+	const years = Math.floor(months / 12)
+	const rest = months % 12
+	const parts = [
+		years ? `${years} year${years === 1 ? '' : 's'}` : '',
+		rest ? `${rest} month${rest === 1 ? '' : 's'}` : ''
+	]
+	return `${parts.filter(Boolean).join(' ') || 'less than a month'} ago`
+}
+
+// "Software engineer, backend and AI integrations" -> "software engineer, backend and AI integrations"
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+
+function journalTime(now: Date): string {
+	const month = now.toLocaleString('en-GB', { month: 'short' })
+	const day = String(now.getDate()).padStart(2, '0')
+	return `${month} ${day} ${now.toTimeString().slice(0, 8)}`
+}
+
+export function systemctlLines(unit: string, now = new Date()): TerminalLine[] {
+	const name = unit.replace(/\.service$/, '').toLowerCase()
+	if (name !== person.firstName.toLowerCase()) {
+		return [
+			[seg(`Unit ${name || '(none)'}.service could not be found.`, 'warn')],
+			[seg('Try ', 'dim'), seg(`systemctl status ${person.firstName.toLowerCase()}`, 'ok')]
+		]
+	}
+	const label = (text: string) => seg(`${text.padStart(11)}: `, 'dim')
+	const journal = (message: string): TerminalLine => [
+		seg(`${journalTime(now)} portfolio ${name}[${SERVICE_PID}]: `, 'dim'),
+		seg(message)
+	]
+	return [
+		[
+			seg('* ', 'ok'),
+			seg(`${name}.service`, 'accent'),
+			seg(` - ${person.name}, ${lowerFirst(person.role)}`)
+		],
+		[label('Loaded'), seg(`loaded (/etc/systemd/system/${name}.service; enabled)`)],
+		[
+			label('Active'),
+			seg('active (running)', 'ok'),
+			seg(` since Apr 2021; ${timeSince(CAREER_START, now)}`)
+		],
+		[label('Docs'), seg(`man:${name}(1)`)],
+		[label('Main PID'), seg(`${SERVICE_PID} (${name})`)],
+		[label('Status'), seg('"Open to work: full-time, remote, hybrid or on-site in Madrid"')],
+		[label('Tasks'), seg('Laravel, PHP, Python, MCP, CRM integrations, GitHub Actions')],
+		[label('CGroup'), seg(`/careers.slice/${name}.service`)],
+		[
+			seg(`${''.padStart(13)}├─ backend  `),
+			seg('Laravel, PHP, REST APIs, OAuth, webhooks, MySQL', 'dim')
+		],
+		[
+			seg(`${''.padStart(13)}├─ ai       `),
+			seg('MCP, agentic workflows, RAG, LLM evaluation', 'dim')
+		],
+		[
+			seg(`${''.padStart(13)}└─ devops   `),
+			seg('GitHub Actions, Docker, runbooks, Slack alerts', 'dim')
+		],
+		[],
+		journal('Health check passed: open to work'),
+		journal('Listening on ask, contact and cv')
+	]
+}
+
+function shortHash(text: string): string {
+	let hash = 0x811c9dc5
+	for (const char of text) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193) >>> 0
+	return hash.toString(16).padStart(8, '0').slice(0, 7)
+}
+
+// Newest first, in git's imperative mood. Dates and facts from the CV.
+const careerCommits = [
+	'Look for backend and AI integration roles in Madrid',
+	'Ship the portfolio assistant on Vercel and Neon',
+	'Evaluate the portfolio assistant over seven rounds of fixes',
+	'Build the CRM integration service for HubSpot and Salesforce on my own',
+	'Work on the MCP integration and the knowledge graph at ICEF',
+	'Join ICEF as full-stack developer, AI and agentic systems',
+	'Finish the Agentic AI Engineering course',
+	'Design REST APIs and MySQL databases at Lenox Park',
+	'Join Lenox Park Solutions as a full stack developer',
+	'Graduate from the Le Wagon bootcamp in London',
+	'Initial commit'
+]
+
+export function gitLines(args: string): TerminalLine[] {
+	const command = args.split(/\s+/)[0]?.toLowerCase() ?? ''
+	if (command === 'log') {
+		return careerCommits.map((message, index) => [
+			seg(`${shortHash(message)} `, 'warn'),
+			...(index === 0 ? [seg('(HEAD -> open-to-work) ', 'accent')] : []),
+			seg(message)
+		])
+	}
+	if (command === 'status') {
+		return [
+			[seg('On branch '), seg('open-to-work', 'accent')],
+			[seg('nothing to commit, working tree clean')]
+		]
+	}
+	return [
+		[
+			seg(command ? `git: '${command}' is not available here. Try ` : 'Try ', 'dim'),
+			seg('git log', 'ok')
+		]
+	]
+}
+
+export function manLines(page: string, now = new Date()): TerminalLine[] {
+	const name = person.firstName.toLowerCase()
+	if (!page) return [[seg('What manual page do you want? Try ', 'dim'), seg(`man ${name}`, 'ok')]]
+	if (page.toLowerCase() !== name) {
+		return [[seg(`No manual entry for ${page}. Try `, 'dim'), seg(`man ${name}`, 'ok')]]
+	}
+	const title = `${name.toUpperCase()}(1)`
+	const indent = '       '
+	const section = (heading: string) => [seg(heading, 'accent')]
+	const body = (text: string, tone: TerminalTone = 'text'): TerminalLine => [
+		seg(`${indent}${text}`, tone)
+	]
+	const month = now.toLocaleString('en-GB', { month: 'long', year: 'numeric' })
+	return [
+		[seg(`${title}            Career Manual            ${title}`, 'dim')],
+		[],
+		section('NAME'),
+		body(`${name} - ${lowerFirst(person.role)}`),
+		[],
+		section('SYNOPSIS'),
+		body(`${name} [--backend] [--ai] [--devops] --role full-time`),
+		[],
+		section('DESCRIPTION'),
+		body('Builds production Laravel and PHP systems, specialised in API'),
+		body('integrations, and connects language models to real data with'),
+		body('MCP, agentic workflows and retrieval. Based in Madrid; works'),
+		body('remote, hybrid or on-site.'),
+		[],
+		section('OPTIONS'),
+		body('--backend   Laravel, PHP, REST and partner APIs, OAuth, queues,'),
+		body('            webhooks, MySQL'),
+		body('--ai        MCP, Claude Code workflows, OpenAI API, Python, RAG,'),
+		body('            LLM evaluation'),
+		body('--devops    GitHub Actions, Docker, deployment runbooks, alerting'),
+		[],
+		section('EXAMPLES'),
+		body('ask Has she built an MCP integration?', 'ok'),
+		body('       Ask the assistant, which answers from her CV and notes.'),
+		body('curl /healthz', 'ok'),
+		body('       Check whether she is open to work.'),
+		[],
+		section('SEE ALSO'),
+		body('about(1), projects(1), case(1), cv(1), contact(1)'),
+		[],
+		section('BUGS'),
+		body('No Kubernetes experience yet. Patches welcome.'),
+		[],
+		section('AUTHOR'),
+		[
+			seg(`${indent}${person.name} <`),
+			{ text: person.email, href: `mailto:${person.email}` },
+			seg('>')
+		],
+		[],
+		[seg(`Portfolio            ${month}            ${title}`, 'dim')]
+	]
+}
+
+// The text for `sudo`. Whether to open the contact form is the caller's job.
+export function sudoLines(args: string): { lines: TerminalLine[]; hire: boolean } {
+	const words = args.toLowerCase().split(/\s+/).filter(Boolean)
+	if (words[0] === 'hire' && (!words[1] || words[1] === person.firstName.toLowerCase())) {
+		return {
+			hire: true,
+			lines: [
+				[seg('[sudo] password for recruiter: ********', 'dim')],
+				[seg('Access granted. Opening the contact form...', 'ok')]
+			]
+		}
+	}
+	return {
+		hire: false,
+		lines: [
+			[seg('recruiter is not in the sudoers file. This incident will be reported.', 'warn')],
+			[seg('Try ', 'dim'), seg(`sudo hire ${person.firstName.toLowerCase()}`, 'ok')]
+		]
+	}
+}
+
+export function rmLines(args: string): TerminalLine[] {
+	const target =
+		args
+			.split(/\s+/)
+			.filter((part) => part && !part.startsWith('-'))
+			.pop() ?? ''
+	if (!target) return [[seg('rm: missing operand', 'warn')]]
+	return [
+		[seg(`rm: cannot remove '${target}': Read-only file system`, 'warn')],
+		[
+			seg('Years of work stay where they are. Type ', 'dim'),
+			seg('clear', 'ok'),
+			seg(' for a fresh screen.', 'dim')
+		]
 	]
 }

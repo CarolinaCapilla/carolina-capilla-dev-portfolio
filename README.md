@@ -10,7 +10,8 @@ My personal portfolio site, built with Nuxt 4, Vue 3, TypeScript and Tailwind CS
   - Portfolio assistant (`/work/portfolio-assistant`)
 - **About** (`/about`): experience, studies, skills and a CV to download.
 - **Terminal view** (`/terminal`): an optional way to explore the site by typing commands such as `help`, `projects` and `ask <question>`, with a plain text mode. Ways in: the footer link, Ctrl+backtick on any page (it also leaves the terminal), the command palette, `terminal()` in the browser console and the 404 page. Every response carries an `X-Shell` header pointing to it.
-- **CV for the command line**: `curl <site>` prints the CV as text, `/cv.txt` is the same without colours, and `/cv.json` (or `Accept: application/json` at `/`) returns it as [JSON Resume](https://jsonresume.org). All three are built from `about.ts` and `work.ts` in `server/utils/cv.ts`. Typing `curl` in the terminal view prints the same CV there; it is left out of `help` on purpose.
+- **CV for the command line**: `curl <site>` prints the CV as text, `/cv.txt` is the same without colours, and `/cv.json` (or `Accept: application/json` at `/`) returns it as [JSON Resume](https://jsonresume.org). All three are built from `about.ts` and `work.ts` in `server/utils/cv.ts`. `/healthz` answers whether I am open to work.
+- **Unlisted terminal commands**, left out of `help` on purpose: `curl` (the same CV, `/cv.json` or `/healthz`), `systemctl status carolina`, `git log`, `git status`, `man carolina`, `sudo hire carolina` (opens the contact form) and `rm`.
 - **Ask my assistant**: a chat panel for questions about my work. It calls the portfolio assistant API when one is configured and shows demo answers otherwise.
 - **Command palette**: Cmd+K on macOS, Ctrl+K elsewhere.
 - **Contact form** that opens the visitor's email app.

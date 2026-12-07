@@ -111,11 +111,14 @@
 				><kbd :class="kbdClass">{{ terminalShortcutLabel }}</kbd> leave</span
 			>
 		</div>
+
+		<ContactModal v-model:open="contactOpen" />
 	</div>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ContactModal from '@/components/ContactModal.vue'
 import { cvDownload } from '@/data/about'
 import { terminalShortcutLabel } from '@/data/commands'
 import {
@@ -124,11 +127,16 @@ import {
 	caseLines,
 	contactLines,
 	fileName,
+	gitLines,
 	helpLines,
+	manLines,
 	projectsLines,
 	promptUser,
+	rmLines,
 	seg,
 	skillsLines,
+	sudoLines,
+	systemctlLines,
 	terminalChips,
 	terminalCompletions,
 	type TerminalLine,
@@ -152,6 +160,7 @@ const inputEl = ref<HTMLInputElement | null>(null)
 const skipEl = ref<HTMLButtonElement | null>(null)
 
 const lines = ref<{ id: number; segments: TerminalLine }[]>([])
+const contactOpen = ref(false)
 const draft = ref('')
 const booted = ref(false)
 const animating = ref(false)
@@ -375,6 +384,24 @@ async function run(raw: string) {
 		case 'curl':
 			await curl(args)
 			break
+		case 'systemctl':
+			print(...systemctlLines(args.replace(/^status\s*/i, '')))
+			break
+		case 'git':
+			print(...gitLines(args))
+			break
+		case 'man':
+			print(...manLines(args))
+			break
+		case 'sudo': {
+			const { lines: output, hire } = sudoLines(args)
+			print(...output)
+			if (hire) contactOpen.value = true
+			break
+		}
+		case 'rm':
+			print(...rmLines(args))
+			break
 		case 'clear':
 			lines.value = []
 			break
@@ -392,7 +419,8 @@ async function run(raw: string) {
 }
 
 // Left out of help on purpose: a find for visitors who try it. Prints what curl prints for this
-// site in a real terminal (the CV as text, or JSON Resume for /cv.json), then says so.
+// site in a real terminal (the CV as text, JSON Resume for /cv.json, the health check for
+// /healthz), then says so.
 async function curl(args: string) {
 	const { host, origin } = window.location
 	const address =
@@ -420,10 +448,11 @@ async function curl(args: string) {
 		path = url.pathname
 	}
 
-	const json = path.endsWith('/cv.json')
+	// The site's JSON endpoints answer as themselves; any other path gets the CV, as / does.
+	const endpoint = ['/cv.json', '/healthz'].find((known) => path.replace(/\/$/, '') === known)
 	let body = ''
 	try {
-		body = await $fetch<string>(json ? '/cv.json' : '/cv.txt', { responseType: 'text' })
+		body = await $fetch<string>(endpoint ?? '/cv.txt', { responseType: 'text' })
 	} catch {
 		print([seg(`curl: (7) Failed to connect to ${host}. Try again in a moment.`, 'warn')])
 		return
@@ -433,7 +462,7 @@ async function curl(args: string) {
 		[],
 		[
 			seg('This works in your own terminal too: ', 'dim'),
-			seg(`curl ${origin}${json ? '/cv.json' : ''}`, 'ok')
+			seg(`curl ${origin}${endpoint ?? ''}`, 'ok')
 		]
 	)
 }
