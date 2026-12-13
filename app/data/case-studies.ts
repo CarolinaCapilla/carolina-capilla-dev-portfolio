@@ -341,7 +341,7 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 				tradeOff: 'a new set to write every round.'
 			},
 			{
-				decision: 'Keyword checks, a stronger judge and a manual review',
+				decision: 'Keyword checks, a stronger judge and a review of every failure',
 				why: 'A gpt-4o judge grades the gpt-4o-mini answers, so the model never grades itself. The judge still failed correct answers when criteria were long, treated "may" as "must" and did not know today\'s date, so the coding agent read every failure and counted grader errors separately. Its verdicts are in the repository, and the raw scores are reported alongside.'
 			}
 		]
