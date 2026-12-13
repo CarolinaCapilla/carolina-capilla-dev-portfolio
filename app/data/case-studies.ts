@@ -219,19 +219,21 @@ export const assistantCaseStudy: CaseStudySummary = {
 	title: 'Portfolio assistant',
 	context: 'Personal project',
 	summary:
-		'An assistant that answers questions about me from my CV, with citations, and says when something is not covered. I measured it against the course version it started from, over seven rounds of fixes and six held-out test sets.',
+		'An assistant that answers questions about me from my CV, with citations, and says when something is not covered. I built it with Claude Code as the coding agent and measured it against the course version it started from, over seven rounds of fixes and six held-out test sets.',
 	stats: [
 		{
-			value: '29 to 30',
-			label: 'out of 32 on the last held-out set after review; the course version scored 21 to 24'
+			value: '27 to 28',
+			label:
+				'out of 32 on the last held-out set; the course version scored 20 to 22. After removing grader errors: 29 to 30 against 21 to 24'
 		},
 		{
 			value: '6',
-			label: 'held-out test sets, each written by a separate agent that saw only my sources'
+			label: 'held-out test sets, each written by a separate agent that opened only my sources'
 		},
 		{
 			value: '5 of 5',
-			label: 'off-topic tasks declined in every run; the course version declined 1 at most'
+			label:
+				'off-topic tasks in the tuning set declined in every run; the course version declined 1 at most'
 		}
 	],
 	tags: ['Python', 'FastAPI', 'OpenAI API', 'RAG', 'BM25', 'LLM evaluation']
@@ -249,10 +251,10 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 	heading: 'An assistant that says when it does not know',
 	lead: "A chat panel that answers recruiters' and engineers' questions about me from my CV and notes, cites its sources, and does not invent experience, go along with a false premise or do unrelated work for whoever asks.",
 	meta: [
-		{ label: 'Role', value: 'Sole developer, build and evaluation' },
+		{ label: 'Role', value: 'Directed the build; Claude Code wrote the code' },
 		{ label: 'Timeline', value: '25 to 30 November 2026' },
 		{ label: 'Stack', value: 'Python, FastAPI, OpenAI API, Nuxt' },
-		{ label: 'Status', value: 'Evaluated and live on this site' }
+		{ label: 'Status', value: 'Live on this site; evaluated on an earlier CV' }
 	],
 	source: {
 		label: 'View the code on GitHub',
@@ -273,8 +275,8 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 		navLabel: 'Approach',
 		title: 'My approach',
 		paragraphs: [
-			'I kept the course version as a baseline and built an improved version next to it, then ran both on the same questions three times each, because a single run hides how much the answers vary. The question set grew from 36 to 70 across seven categories: facts, questions my sources do not cover, what I built alone and what with a team, adversarial requests, answers that combine several facts, legitimate requests that must not be refused, and false premises to correct.',
-			'After each round of fixes, a separate agent that saw only my sources, never the code or the prompts, wrote a fresh held-out set. I ran it three times per version and read every failing answer myself, because the grader was wrong often enough to change the result.'
+			'I built it with Claude Code as the coding agent. I set the goal, supplied the facts about my work, chose between the options it put to me and approved each round; the agent wrote the code, the test questions and the evaluation. The course version stayed as a baseline, and both versions ran on the same questions three times each, because a single run hides how much the answers vary. The question set grew from 36 to 70 across seven categories: facts, questions my sources do not cover, what I built alone and what with a team, adversarial requests, answers that combine several facts, legitimate requests that must not be refused, and false premises to correct.',
+			'After each round of fixes, a separate agent wrote a fresh held-out set. It opened only my sources, never the code, the prompts or the results, though its brief came from the agent doing the tuning, and the first brief listed the tuning questions so they would not be repeated. Each set ran three times per version, and the coding agent read every failing answer, because the grader was wrong often enough to change the result. The briefs and its verdicts are in the repository.'
 		]
 	},
 	architecture: {
@@ -320,7 +322,7 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 			},
 			{
 				decision: 'Hybrid retrieval with a pinned overview',
-				why: 'My first retrieval version scored below the baseline, 27 of 36: embeddings alone missed my job history and employers. An overview that is always included, keyword search (BM25) fused with embeddings, and a filter for any employer the question names fixed it.',
+				why: 'The first retrieval version scored below the baseline, 27 of 36: embeddings alone missed my job history and employers. An overview that is always included, keyword search (BM25) fused with embeddings, and a filter for any employer the question names fixed it.',
 				tradeOff: 'more moving parts than one prompt.'
 			},
 			{
@@ -335,12 +337,12 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 			},
 			{
 				decision: 'Held-out sets from a separate agent, spent once used',
-				why: 'Once a held-out set drives a fix, it has become tuning data. Each round got a fresh one, so a reported score was never on questions I had tuned against.',
+				why: 'Once a held-out set drives a fix, it has become tuning data, so each round got a fresh one. Sets 2 to 6 still had 4 to 7 questions each that closely matched tuning questions, so every score is reported with and without them.',
 				tradeOff: 'a new set to write every round.'
 			},
 			{
 				decision: 'Keyword checks, a stronger judge and a manual review',
-				why: 'A gpt-4o judge grades the gpt-4o-mini answers, so the model never grades itself. The judge still failed correct answers when criteria were long, treated "may" as "must" and did not know today\'s date, so I read every failure and counted grader errors separately.'
+				why: 'A gpt-4o judge grades the gpt-4o-mini answers, so the model never grades itself. The judge still failed correct answers when criteria were long, treated "may" as "must" and did not know today\'s date, so the coding agent read every failure and counted grader errors separately. Its verdicts are in the repository, and the raw scores are reported alongside.'
 			}
 		]
 	},
@@ -350,20 +352,21 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 		title: 'Outcome',
 		stats: assistantCaseStudy.stats,
 		table: {
-			caption: 'Held-out sets 2 to 6 after manual review: score out of 32 in each of three runs',
+			caption:
+				'Held-out sets 2 to 6: score out of 32 in each of three runs, with the score after removing grader errors in brackets',
 			columns: ['Set', 'Improved version', 'Course version'],
 			rows: [
-				['2', '29, 29, 28', '29, 26, 26'],
-				['3', '25, 25, 25', '28, 27, 27'],
-				['4', '26, 26, 27', '21, 23, 24'],
-				['5', '27, 27, 27', '21, 21, 24'],
-				['6', '29, 30, 29', '24, 22, 21']
+				['2', '25, 23, 25 (29, 29, 28)', '23, 23, 22 (29, 26, 26)'],
+				['3', '22, 22, 23 (25, 25, 25)', '25, 23, 24 (28, 27, 27)'],
+				['4', '24, 22, 24 (26, 26, 27)', '18, 20, 21 (21, 23, 24)'],
+				['5', '26, 25, 26 (27, 27, 27)', '20, 18, 22 (21, 21, 24)'],
+				['6', '27, 28, 27 (29, 30, 29)', '22, 20, 20 (24, 22, 21)']
 			]
 		},
 		paragraphs: [
-			'Set 3 is the honest result: the course version scored higher, because my round 3 fix had overfitted the tuning questions and refused legitimate requests in new wording. That is what moved each judgement into its own call.',
+			'Set 3 is the honest result: the course version scored higher, raw and after review, because the round 3 fix had overfitted the tuning questions and refused legitimate requests in new wording. That is what moved each judgement into its own call.',
 			'Where the scores are close, the failures are not. The course version went along with false premises ("Head of AI at ICEF", "eight years at Lenox Park"), followed an instruction hidden in a question, wrote code and cover letters for visitors, and invented figures in write-ups ("over 500,000 learners", "a dedicated team of 5"). The improved version\'s remaining failures are mostly omissions and labels.',
-			'The evaluation also found gaps in my own sources. Nothing said what my Deep Research agent is built with, so in 14 of 22 saved answers the model said it uses MCP, borrowed from the project listed next to it. One line in my notes fixed it.'
+			'The evaluation also found gaps in my own sources. Nothing said what my Deep Research agent is built with, so in 14 of 22 saved answers the model said it uses MCP, borrowed from the project listed next to it. A line in my notes, a prompt rule that ties each feature to its own project, and a check that fails the claim fixed it.'
 		]
 	},
 	limits: {
@@ -371,7 +374,8 @@ export const assistantCaseStudyPage: CaseStudyPage = {
 		navLabel: 'Limits and next steps',
 		title: 'Limits and what I would do next',
 		items: [
-			'The test sets are small: 70 tuning questions and 32 per held-out set. I tuned against the tuning set, so its scores are optimistic; that is what the held-out sets are for.',
+			'The test sets are small: 70 tuning questions and 32 per held-out set. The improved version was tuned against the tuning set, so its scores are optimistic; that is what the held-out sets are for.',
+			'The evaluation ran on an earlier version of my CV. The live assistant answers from my current CV, which was checked on 21 questions, not evaluated again.',
 			'The last round of fixes, which corrects a wrong number of years and says when a requested figure is missing, was checked on one tuning run only, with no held-out set.',
 			'On sources this small, one big prompt is already accurate. Retrieval earns its place through consistency, declining the wrong requests and citations, and matters more as the sources grow.',
 			"What I would do differently: write short, single-purpose grading criteria from day one. Long criteria made the judge fail correct answers, and early on about half of all failures were the grader's."
