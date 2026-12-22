@@ -197,6 +197,9 @@
 								:class="dimClass"
 							>
 								AI-generated from her CV and notes. Check the cited sources for anything important.
+								<template v-if="!api.isDemo">
+									Questions are saved so {{ person.firstName }} can improve the answers.
+								</template>
 							</p>
 						</DialogPanel>
 					</TransitionChild>
