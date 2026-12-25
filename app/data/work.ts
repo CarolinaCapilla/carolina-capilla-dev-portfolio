@@ -56,18 +56,18 @@ export const projects: Project[] = [
 		id: 2,
 		title: 'Valorant Skin Collector',
 		description:
-			'A Nuxt-based web platform utilising the Riot API to fetch weapon skin data, allowing users to browse, discover, create collections, and maintain a wishlist.',
+			'A Nuxt web app with its own server routes and a Neon Postgres database, using the community Valorant API to browse weapon skins, build collections and keep a wishlist.',
 		image: '/valorant_skin_collector_main.png',
 		tags: [
 			{ name: 'Nuxt', icon: 'simple-icons:nuxtdotjs' },
-			{ name: 'Laravel', icon: 'simple-icons:laravel' },
 			{ name: 'Tailwind', icon: 'simple-icons:tailwindcss' },
 			{ name: 'Vue.js', icon: 'simple-icons:vuedotjs' },
 			{ name: 'Pinia', icon: 'simple-icons:pinia' },
-			{ name: 'Riot API', icon: 'mdi:api' },
 			{ name: 'TypeScript', icon: 'simple-icons:typescript' },
-			{ name: 'MySQL', icon: 'simple-icons:mysql' },
-			{ name: 'Docker', icon: 'simple-icons:docker' }
+			{ name: 'Drizzle', icon: 'simple-icons:drizzle' },
+			{ name: 'Neon Postgres', icon: 'simple-icons:postgresql' },
+			{ name: 'Vercel', icon: 'simple-icons:vercel' },
+			{ name: 'Valorant API', icon: 'mdi:api' }
 		],
 		link: 'https://valorant-skin-collector.vercel.app',
 		source: 'https://github.com/CarolinaCapilla/valorant-skin-collector'
