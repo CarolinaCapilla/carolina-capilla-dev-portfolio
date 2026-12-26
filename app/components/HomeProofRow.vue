@@ -29,19 +29,18 @@ const proof = [
 		value: '2 weeks',
 		label: 'CRM integration service, built solo',
 		detail:
-			'HubSpot and Salesforce sync with a preview step, rate-limit pauses and failure alerts. 200+ automated tests.'
+			'Keeps HubSpot and Salesforce up to date, shows you what will change first and says when something fails. 200+ automated tests.'
 	},
 	{
 		value: 'MCP',
-		label: 'Customers connect ChatGPT or Claude',
+		label: 'Bring your own AI assistant',
 		detail:
-			"Consent-based, limited access. Worked on chatbots that draft trainings and safeguards that protect people's edits."
+			"Customers connect ChatGPT or Claude, with limited access. I worked on drafting trainings and on protecting people's own edits."
 	},
 	{
-		value: '7 agents',
-		label: 'AI-assisted development workflow',
-		detail:
-			'Plan, review, build and test every ticket with human approval at key steps and a shared knowledge base.'
+		value: '40% faster',
+		label: 'Moving an app from Vue 2 to Vue 3',
+		detail: 'I led the migration at Lenox Park, on an app people were already using.'
 	}
 ]
 </script>

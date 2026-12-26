@@ -11,15 +11,14 @@
 				class="mx-auto mt-3 max-w-[18ch] text-balance text-[clamp(2.2rem,5vw,3.4rem)] font-extrabold leading-[1.15] tracking-tight"
 				:class="textClass"
 			>
-				I build the backends and integrations that connect AI to real products: MCP, CRM syncs and
-				agents.
+				I build web apps, from the database right through to the button you click.
 			</h1>
 		</HomeReveal>
 
 		<HomeReveal :delay="0.3">
 			<p class="mx-auto mt-5 max-w-2xl text-lg" :class="textMutedClass">
-				5+ years shipping Laravel and Vue. At ICEF I worked on the MCP integration and the knowledge
-				graph behind an AI assistant, and built a CRM integration service from scratch.
+				5+ years with PHP, Laravel, Vue and Nuxt. I'm just as happy sorting out a fiddly screen as
+				building an integration that gets two systems talking to each other.
 			</p>
 		</HomeReveal>
 

@@ -253,12 +253,16 @@ export function systemctlLines(unit: string, now = new Date()): TerminalLine[] {
 		],
 		[label('Docs'), seg(`man:${name}(1)`)],
 		[label('Main PID'), seg(`${SERVICE_PID} (${name})`)],
-		[label('Status'), seg('"Open to work: full-time, remote, hybrid or on-site in Madrid"')],
-		[label('Tasks'), seg('Laravel, PHP, Python, MCP, CRM integrations, GitHub Actions')],
+		[label('Status'), seg('"Open to work: remote or hybrid in Madrid"')],
+		[label('Tasks'), seg('Laravel, PHP, Vue, Nuxt, Python, integrations')],
 		[label('CGroup'), seg(`/careers.slice/${name}.service`)],
 		[
 			seg(`${''.padStart(13)}├─ backend  `),
 			seg('Laravel, PHP, REST APIs, OAuth, webhooks, MySQL', 'dim')
+		],
+		[
+			seg(`${''.padStart(13)}├─ frontend `),
+			seg('Vue, Nuxt, TypeScript, Tailwind CSS', 'dim')
 		],
 		[
 			seg(`${''.padStart(13)}├─ ai       `),
@@ -282,7 +286,7 @@ function shortHash(text: string): string {
 
 // Newest first, in git's imperative mood. Dates and facts from the CV.
 const careerCommits = [
-	'Look for backend and AI integration roles in Madrid',
+	'Look for full-stack roles in Madrid',
 	'Ship the portfolio assistant on Vercel and Neon',
 	'Evaluate the portfolio assistant over seven rounds of fixes',
 	'Build the CRM integration service for HubSpot and Salesforce on my own',
@@ -338,17 +342,18 @@ export function manLines(page: string, now = new Date()): TerminalLine[] {
 		body(`${name} - ${lowerFirst(person.role)}`),
 		[],
 		section('SYNOPSIS'),
-		body(`${name} [--backend] [--ai] [--devops] --role full-time`),
+		body(`${name} [--backend] [--frontend] [--ai] --role full-time`),
 		[],
 		section('DESCRIPTION'),
-		body('Builds production Laravel and PHP systems, specialised in API'),
-		body('integrations, and connects language models to real data with'),
-		body('MCP, agentic workflows and retrieval. Based in Madrid; works'),
-		body('remote, hybrid or on-site.'),
+		body('Builds features from the database to the screen, with Laravel'),
+		body('and PHP behind and Vue and Nuxt in front. Good at getting two'),
+		body('systems to talk. Enjoying Python and AI. Based in Madrid;'),
+		body('looking for remote or hybrid work.'),
 		[],
 		section('OPTIONS'),
 		body('--backend   Laravel, PHP, REST and partner APIs, OAuth, queues,'),
 		body('            webhooks, MySQL'),
+		body('--frontend  Vue, Nuxt, TypeScript, Tailwind CSS'),
 		body('--ai        MCP, Claude Code workflows, OpenAI API, Python, RAG,'),
 		body('            LLM evaluation'),
 		body('--devops    GitHub Actions, Docker, deployment runbooks, alerting'),

@@ -14,9 +14,9 @@ import HomeProofRow from '@/components/HomeProofRow.vue'
 import TechMarquee from '@/components/TechMarquee.vue'
 import { crmCaseStudy } from '@/data/case-studies'
 
-const title = 'Carolina Capilla - Software engineer, backend and AI integrations'
+const title = 'Carolina Capilla - Full-stack developer'
 const description =
-	'Carolina Capilla is a software engineer who builds the backends and integrations that connect AI to real products: MCP, CRM syncs and agents.'
+	'Carolina Capilla is a full-stack developer who builds features from the database to the button, with PHP, Laravel, Vue and Nuxt.'
 
 useSeoMeta({
 	title,

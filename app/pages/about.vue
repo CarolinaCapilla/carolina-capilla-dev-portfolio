@@ -246,7 +246,7 @@ import { useThemeClasses } from '@/data/theme'
 
 const title = 'About - Carolina Capilla'
 const description =
-	'Carolina Capilla, software engineer (backend and AI integrations) with 5+ years of Laravel and Vue: work experience, studies, skills and a CV to download.'
+	'Carolina Capilla, full-stack developer with 5+ years of Laravel and Vue: work experience, studies, skills and a CV to download.'
 
 useSeoMeta({
 	title,
