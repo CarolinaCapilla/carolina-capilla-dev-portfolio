@@ -136,7 +136,7 @@ export const aboutContent = {
 				role: 'Intermediate Full Stack Developer',
 				achievements: [
 					'Built and looked after several live web applications with Laravel 10 and Vue 3.',
-					'Led the move of an old Vue 2 app to Vue 3, which made it 40% faster.',
+					'Led the move of an old Vue 2 app to Vue 3.',
 					'Designed REST APIs for data features and reporting dashboards, and sped them up with caching and better queries.',
 					'Made pages load faster by only sending the code each screen needs.',
 					'Designed and maintained the MySQL databases behind those apps.',

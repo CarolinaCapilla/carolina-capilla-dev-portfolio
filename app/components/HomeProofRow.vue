@@ -38,7 +38,7 @@ const proof = [
 			"Customers connect ChatGPT or Claude, with limited access. I worked on drafting trainings and on protecting people's own edits."
 	},
 	{
-		value: '40% faster',
+		value: 'Vue 3',
 		label: 'Moving an app from Vue 2 to Vue 3',
 		detail: 'I led the migration at Lenox Park, on an app people were already using.'
 	}
