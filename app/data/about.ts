@@ -68,6 +68,13 @@ export const person: Person = {
 // Used by the About page, the home page, the command palette and the terminal view.
 export const cvDownload = { label: 'Download CV', href: '/Carolina-Capilla-CV.pdf' }
 
+// Also linked from the home page and the command palette.
+export const characterSheet: SocialLink = {
+	name: 'Character sheet',
+	icon: 'lucide:swords',
+	link: 'https://nyaskoka-site.vercel.app/character'
+}
+
 export const social: SocialLink[] = [
 	{
 		name: 'GitHub',
@@ -79,6 +86,7 @@ export const social: SocialLink[] = [
 		icon: 'simple-icons:linkedin',
 		link: 'https://www.linkedin.com/in/carolina-capilla'
 	},
+	characterSheet,
 	{
 		name: 'Email',
 		icon: 'mdi:email',

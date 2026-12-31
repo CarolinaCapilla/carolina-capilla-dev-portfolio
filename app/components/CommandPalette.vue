@@ -120,7 +120,7 @@ import {
 } from '@headlessui/vue'
 import { navigateTo } from '#imports'
 import { useAssistantPanel, useCommandPalette } from '@/composables/useSiteUi'
-import { cvDownload, person, social } from '@/data/about'
+import { characterSheet, cvDownload, person, social } from '@/data/about'
 import { assistantCaseStudy, crmCaseStudy } from '@/data/case-studies'
 import {
 	commandGroups,
@@ -248,7 +248,17 @@ const commands: Command[] = [
 					window.open(link.link, '_blank', 'noopener,noreferrer')
 				}
 			})
-		)
+		),
+	{
+		id: 'open-character-sheet',
+		group: 'Links',
+		title: 'Open character sheet',
+		hint: 'New tab',
+		keywords: ['game', 'rpg', 'skills', 'nyaskoka', 'external'],
+		run: () => {
+			window.open(characterSheet.link, '_blank', 'noopener,noreferrer')
+		}
+	}
 ]
 
 const groups = commandGroups.map((name, index) => ({

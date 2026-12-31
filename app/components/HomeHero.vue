@@ -42,6 +42,17 @@
 				</button>
 			</div>
 			<p class="mt-4 text-[13px]" :class="dimClass">Open to roles in Madrid, hybrid or remote.</p>
+			<p class="mt-2 text-[15px]" :class="textMutedClass">
+				Like games? See my skills as a
+				<a
+					:href="characterSheet.link"
+					target="_blank"
+					rel="noopener"
+					class="rounded-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+					:class="textClass"
+					>character sheet<span class="sr-only"> (opens in a new tab)</span></a
+				>.
+			</p>
 		</HomeReveal>
 	</section>
 	<ContactModal :open="showContact" @update:open="(v: boolean) => (showContact = v)" />
@@ -52,7 +63,7 @@ import { computed, ref } from 'vue'
 import ContactModal from '@/components/ContactModal.vue'
 import HomeReveal from '@/components/HomeReveal.vue'
 import { useAssistantPanel } from '@/composables/useSiteUi'
-import { cvDownload, person } from '@/data/about'
+import { characterSheet, cvDownload, person } from '@/data/about'
 import { crmCaseStudy } from '@/data/case-studies'
 import { useThemeClasses } from '@/data/theme'
 

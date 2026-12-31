@@ -1,6 +1,6 @@
 // The CV for clients that are not browsers, as JSON Resume (jsonresume.org) and as text for a
 // terminal. Built from the same data as the About and Work pages, so the three never disagree.
-import { aboutContent, cvDownload, person, social } from '../../app/data/about'
+import { aboutContent, characterSheet, cvDownload, person, social } from '../../app/data/about'
 import { promptUser } from '../../app/data/terminal'
 import { projects } from '../../app/data/work'
 import type { Project } from '../../app/types/project'
@@ -36,11 +36,14 @@ export function jsonResume(origin: string) {
 			url: origin,
 			summary: aboutContent.intro.description.join('\n\n'),
 			location: { city: CITY, countryCode: COUNTRY_CODE },
-			profiles: profiles.map((link) => ({
-				network: link.name,
-				username: link.link.split('/').filter(Boolean).pop() ?? '',
-				url: link.link
-			}))
+			// The character sheet is a page, not an account on a network.
+			profiles: profiles
+				.filter((link) => link !== characterSheet)
+				.map((link) => ({
+					network: link.name,
+					username: link.link.split('/').filter(Boolean).pop() ?? '',
+					url: link.link
+				}))
 		},
 		work: aboutContent.work.experiences.map((job) => {
 			const [start, end] = job.timeframe.split(/\s+-\s+/)
